@@ -1,6 +1,6 @@
 # luwu_mjlab
 
-**luwu_mjlab** 是[陆吾智能（Luwu Dynamics）](https://www.xgorobot.com/)的 MuJoCo 强化学习训练项目，覆盖 Mini2S、Mini2SW、Lite3、P1、Ranger、Rider2、Hover 和 TARS。
+**luwu_mjlab** 是[陆吾智能（Luwu Dynamics）](https://www.xgorobot.com/)的 MuJoCo 强化学习训练项目，覆盖 Mini2S、Mini2SW、Lite3、P1、Ranger、Rider2、Hover、TARS 和 RIG Arm。
 
 底层框架 **[mjlab](https://github.com/mujocolab/mjlab)** v1.6.0，融合 Isaac Lab 风格 API 与 GPU 加速的 MuJoCo Warp。本项目在其基础上扩展了陆吾机器人模型和任务配置。
 
@@ -141,7 +141,7 @@ python scripts/train.py Mini2S-Walk-Flat --env.scene.num-envs 4096
 python scripts/train.py Mini2S-Turn-Flat --env.scene.num-envs 4096
 ```
 
-本项目在 mjlab 中注册了 **16 个任务**。运行 `python scripts/list_envs.py` 可查看任务。训练和回放使用同一个任务 ID。 所有任务均通过 mjlab 的 `ManagerBasedRlEnv` 在 MuJoCo Warp 中运行。
+本项目在 mjlab 中注册了 **18 个任务**。运行 `python scripts/list_envs.py` 可查看任务。训练和回放使用同一个任务 ID。 所有任务均通过 mjlab 的 `ManagerBasedRlEnv` 在 MuJoCo Warp 中运行。
 
 | 任务 ID | 说明 |
 |---|---|
@@ -161,6 +161,8 @@ python scripts/train.py Mini2S-Turn-Flat --env.scene.num-envs 4096
 | `Rider2-Balance-Flat` | Rider2 平地自平衡 |
 | `Hover-Balance-Flat` | Hover 双轮自平衡、前后行驶和转向 |
 | `Tars-Getup` | TARS 跌倒起身 |
+| `RigArm-Recovery-Flat` | RIG Arm 平地随机跌落起身，使用 IMU 观测，屏幕位姿输入默认置零 |
+| `RigArm-RepeatedRecovery-Flat` | RIG Arm 连续起身，关节初始角度在限位内均匀随机，单回合 30 秒，每次成功后对头部施加 1.5 N·m 倾倒扭矩和 2 N 向上力，持续 20 ms |
 
 CLI 两阶段解析：第一参数选任务 → 剩余参数覆盖 `TrainConfig`（冻结数据类：`env` + `agent`）。
 

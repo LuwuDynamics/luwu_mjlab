@@ -28,6 +28,8 @@ DEFAULT_NUM_ENVS = 4096
 class TrainConfig:
   env: ManagerBasedRlEnvCfg
   agent: RslRlBaseRunnerCfg
+  checkpoint_file: str | None = None
+  """Explicit checkpoint path for --agent.resume True, including another task's run."""
   motion_file: str | None = None
   video: bool = False
   video_length: int = 200
@@ -94,15 +96,21 @@ def run_train(task_id: str, cfg: TrainConfig, log_dir: Path) -> None:
   if rank == 0:
     print(f"[INFO] Logging experiment in directory: {log_dir}")
 
-  env = ManagerBasedRlEnv(
-    cfg=cfg.env, device=device, render_mode="rgb_array" if cfg.video else None
-  )
-
   resume_path: Path | None = None
-  if cfg.agent.resume:
+  if cfg.checkpoint_file is not None:
+    if not cfg.agent.resume:
+      raise ValueError("--checkpoint-file requires --agent.resume True")
+    resume_path = Path(cfg.checkpoint_file).expanduser().resolve()
+    if not resume_path.is_file():
+      raise FileNotFoundError(f"Checkpoint file not found: {resume_path}")
+  elif cfg.agent.resume:
     resume_path = find_checkpoint(
       log_dir.parent, cfg.agent.experiment_name, cfg.agent.load_run, cfg.agent.load_checkpoint,
     )
+
+  env = ManagerBasedRlEnv(
+    cfg=cfg.env, device=device, render_mode="rgb_array" if cfg.video else None
+  )
 
   # Only record videos on rank 0 to avoid multiple workers writing to the same files.
   if cfg.video and rank == 0:

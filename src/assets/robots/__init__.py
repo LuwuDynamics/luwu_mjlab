@@ -29,3 +29,5 @@ from .lite3.lite3_constants import (
 )
 
 from .p1.p1_constants import get_p1_robot_cfg as get_p1_robot_cfg
+
+from .rig_arm import get_rig_arm_robot_cfg as get_rig_arm_robot_cfg

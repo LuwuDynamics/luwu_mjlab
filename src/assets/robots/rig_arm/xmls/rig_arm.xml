@@ -1,0 +1,118 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<mujoco model="rig_arm">
+  <compiler angle="radian" meshdir="assets" autolimits="true"/>
+
+  <default>
+    <default class="robot">
+      <joint frictionloss="0.0001" armature="0.0005"/>
+      <position kp="0.0" dampratio="0.0"/>
+      <default class="visual">
+        <geom type="mesh" contype="0" conaffinity="0" group="2" density="0"/>
+      </default>
+      <default class="collision">
+        <geom type="mesh" contype="1" conaffinity="1" group="3" density="0"/>
+      </default>
+    </default>
+  </default>
+
+  <default>
+    <geom contype="1" conaffinity="2"/>
+    <joint damping="0.04" frictionloss="0.0001" armature="0.0025"/>
+
+    <default class="servo">
+      <geom contype="1" conaffinity="0" condim="1"/>
+      <joint damping="0.08" frictionloss="0.001" armature="0.0025"/>
+      <position kp="0.8" kv="0.0" forcerange="-0.31 0.31" ctrlrange="-2.356194490192345 2.356194490192345"/>
+    </default>
+  </default>
+
+  <asset>
+    <mesh name="foundation" file="foundation.stl"/>
+    <mesh name="base" file="base.stl"/>
+    <mesh name="mainarm" file="mainarm.stl"/>
+    <mesh name="forearm" file="forearm.stl"/>
+    <mesh name="wrist" file="wrist.stl"/>
+    <mesh name="neck" file="neck.stl"/>
+    <mesh name="face" file="face.stl"/>
+  </asset>
+
+  <sensor>
+    <framequat name="orientation" objtype="site" noise="0.001" objname="imu"/>
+    <gyro name="angular-velocity" site="imu" noise="0.005"/>
+    <gyro name="imu_ang_vel" site="imu"/>
+    <framezaxis name="imu_up" objtype="body" objname="world" reftype="site" refname="imu"/>
+    <velocimeter name="imu_lin_vel" site="imu"/>
+    <accelerometer name="imu_accel" site="imu"/>
+    <subtreeangmom name="root_angmom" body="foundation"/>
+  </sensor>
+
+  <worldbody>
+    <body name="foundation" pos="0 0 0" quat="1 0 0 0" childclass="robot">
+      <freejoint name="floating_base"/>
+      <inertial pos="1.46413709021381e-09 -0.000390827438607876 0.0135833698524078" mass="0.0869200276655703" fullinertia="2.52145905338883e-05 2.52355619365613e-05 4.35728477030143e-05 1.45760093879323e-11 -7.14249771066175e-13 -4.08175764603438e-08"/>
+      <geom name="foundation_visual" class="visual" mesh="foundation" rgba="0.705882 0.705882 0.705882 1"/>
+      <geom name="foundation_collision" class="collision" mesh="foundation" rgba="0.705882 0.705882 0.705882 0.5"/>
+
+      <body name="base" pos="0 0 0.0676">
+        <inertial pos="-5.97054768588685e-05 0.000575024308119503 -0.0121560718510274" mass="0.0128678243814261" fullinertia="2.6017674943711e-06 2.44884603214191e-06 3.735602465582e-06 -2.00271723307096e-12 1.66842269534026e-09 -1.12522496005667e-08"/>
+        <joint name="joint1" class="servo" axis="0 0 1" range="-2.356194490192345 2.356194490192345" actuatorfrcrange="-0.37 0.37"/>
+        <geom name="base_visual" class="visual" mesh="base" rgba="1 1 1 1"/>
+        <geom name="base_collision" class="collision" mesh="base" rgba="1 1 1 0.5"/>
+
+        <body name="mainarm" pos="0 0.0295 -0.01678">
+          <inertial pos="-1.6860436127808e-07 -0.00298844377202789 0.0450031519660391" mass="0.0203619336724392" fullinertia="1.88689788407189e-05 2.03013987530736e-05 1.70854314731589e-06 -5.59916942536726e-12 -1.39631420900477e-10 -2.33449244429541e-10"/>
+          <joint name="joint2" class="servo" axis="0 -1 0" range="-2.356194490192345 2.356194490192345" actuatorfrcrange="-0.37 0.37"/>
+          <geom name="mainarm_visual" class="visual" mesh="mainarm" rgba="0.501961 0.501961 0.501961 1"/>
+          <geom name="mainarm_collision" class="collision" mesh="mainarm" rgba="0.501961 0.501961 0.501961 0.5"/>
+
+          <body name="forearm" pos="0 0 0.09">
+            <inertial pos="-4.81206901941852e-07 -0.0250425795139681 0.0023728377473827" mass="0.012431534220014" fullinertia="1.65044808301279e-06 1.62894594239513e-06 2.24775208816181e-06 4.2721317861062e-11 9.6345539091244e-13 1.69178732478877e-08"/>
+            <joint name="joint3" class="servo" axis="0 1 0" range="-2.356194490192345 2.356194490192345" actuatorfrcrange="-0.37 0.37"/>
+            <geom name="forearm_visual" class="visual" mesh="forearm" rgba="1 1 1 1"/>
+            <geom name="forearm_collision" class="collision" mesh="forearm" rgba="1 1 1 0.5"/>
+
+            <body name="wrist" pos="0 -0.026 0.02022" quat="0 0 0 1">
+              <inertial pos="2.11354130655534e-05 0.00697249916613982 0.0318312717488855" mass="0.0157664018728408" fullinertia="4.00053183657124e-06 3.32329538769848e-06 2.71587959750712e-06 1.01526161883209e-09 -8.75250447883104e-10 -5.17851128175797e-07"/>
+              <joint name="joint4" class="servo" axis="0 0 -1" range="-2.356194490192345 2.356194490192345" actuatorfrcrange="-0.37 0.37"/>
+              <geom name="wrist_visual" class="visual" mesh="wrist" rgba="1 1 1 1"/>
+              <geom name="wrist_collision" class="collision" mesh="wrist" rgba="1 1 1 0.5"/>
+
+              <body name="neck" pos="0 0.02099 0.07">
+                <inertial pos="0.0106756223798768 -0.0301844373825611 0.0191032943600299" mass="0.0244830904355269" fullinertia="4.9437973871022e-06 4.13853542946381e-06 4.69533051681379e-06 5.37339616183975e-08 5.15114384103119e-08 -3.14621851092624e-08"/>
+                <joint name="joint5" class="servo" axis="0 -1 0" range="-2.356194490192345 2.356194490192345" actuatorfrcrange="-0.37 0.37"/>
+                <geom name="neck_visual" class="visual" mesh="neck" rgba="0.223529 0.223529 0.223529 1"/>
+                <geom name="neck_collision" class="collision" mesh="neck" rgba="0.223529 0.223529 0.223529 0.5"/>
+                <site name="imu" pos="0.0106756223798768 -0.0301844373825611 0.0191032943600299" quat="1 0 0 0" size="0.006" rgba="0.1 0.45 1 1"/>
+
+                <body name="face" pos="0.03448 -0.0307 0.02658">
+                  <inertial pos="-0.000406201324863558 6.93889390390723e-18 -0.00128297614698586" mass="0.000883098763310684" fullinertia="1.20603903311349e-07 6.79288596552157e-08 5.29281765639136e-08 -3.73620211794893e-22 2.33624997637207e-10 -4.72007740993878e-23"/>
+                  <geom name="face_visual" class="visual" mesh="face" rgba="0.792157 0.819608 0.933333 1"/>
+                  <geom name="face_collision" class="collision" mesh="face" rgba="0.792157 0.819608 0.933333 0.5"/>
+                  <site name="screen_center" pos="0.0006 0 -0.001221412" size="0.001" rgba="0 0 0 0"/>
+                </body>
+              </body>
+            </body>
+          </body>
+        </body>
+      </body>
+    </body>
+  </worldbody>
+
+  <contact>
+    <exclude body1="foundation" body2="base"/>
+    <exclude body1="base" body2="mainarm"/>
+    <exclude body1="mainarm" body2="forearm"/>
+    <exclude body1="forearm" body2="wrist"/>
+    <exclude body1="wrist" body2="neck"/>
+    <exclude body1="wrist" body2="face"/>
+    <exclude body1="neck" body2="face"/>
+  </contact>
+
+  <actuator>
+    <position class="servo" name="joint1" joint="joint1"/>
+    <position class="servo" name="joint2" joint="joint2"/>
+    <position class="servo" name="joint3" joint="joint3"/>
+    <position class="servo" name="joint4" joint="joint4"/>
+    <position class="servo" name="joint5" joint="joint5"/>
+  </actuator>
+</mujoco>

@@ -1,6 +1,6 @@
 # luwu_mjlab
 
-**luwu_mjlab** is the MuJoCo reinforcement learning training project from [Luwu Dynamics (陆吾智能)](https://www.xgorobot.com/). It supports Mini2S, Mini2SW, Lite3, P1, Ranger, Rider2, Hover, and TARS.
+**luwu_mjlab** is the MuJoCo reinforcement learning training project from [Luwu Dynamics (陆吾智能)](https://www.xgorobot.com/). It supports Mini2S, Mini2SW, Lite3, P1, Ranger, Rider2, Hover, TARS, and RIG Arm.
 
 The project is based on **[mjlab](https://github.com/mujocolab/mjlab)** v1.6.0, which combines Isaac Lab-style APIs with GPU-accelerated MuJoCo Warp. luwu_mjlab extends mjlab with Luwu robot models and task configurations.
 
@@ -143,7 +143,7 @@ python scripts/train.py Mini2S-Walk-Flat --env.scene.num-envs 4096
 python scripts/train.py Mini2S-Turn-Flat --env.scene.num-envs 4096
 ```
 
-This project registers **16 tasks** with mjlab. Run `python scripts/list_envs.py` to list them. Use the same task ID for training and playback. All tasks use mjlab's `ManagerBasedRlEnv` and MuJoCo Warp.
+This project registers **18 tasks** with mjlab. Run `python scripts/list_envs.py` to list them. Use the same task ID for training and playback. All tasks use mjlab's `ManagerBasedRlEnv` and MuJoCo Warp.
 
 | Task ID | Description |
 |---|---|
@@ -163,6 +163,8 @@ This project registers **16 tasks** with mjlab. Run `python scripts/list_envs.py
 | `Rider2-Balance-Flat` | Rider2 flat-terrain self-balancing |
 | `Hover-Balance-Flat` | Hover two-wheel self-balancing, forward and backward motion, and turning |
 | `Tars-Getup` | TARS fall recovery and get-up |
+| `RigArm-Recovery-Flat` | RIG Arm flat-terrain recovery after a random drop, with IMU observations and zeroed screen pose inputs |
+| `RigArm-RepeatedRecovery-Flat` | RIG Arm repeated recovery over 30 s from fully randomized joint angles, with a 1.5 N·m tipping torque and a 2 N upward force on the head for 20 ms after each success |
 
 Two-stage tyro CLI: first argument selects a task, remaining arguments override `TrainConfig` fields (a frozen dataclass holding `env` + `agent`).
 
