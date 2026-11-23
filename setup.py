@@ -1,6 +1,6 @@
 """Installation script for the 'luwu_mjlab' python package."""
 
-from setuptools import setup, find_packages
+from setuptools import setup
 
 # Keep the simulation stack aligned with mjlab 1.6.
 INSTALL_REQUIRES = [

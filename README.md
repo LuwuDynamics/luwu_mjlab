@@ -1,6 +1,6 @@
 # luwu_mjlab
 
-**luwu_mjlab** is the reinforcement learning training environment for [Luwu Dynamics (陆吾智能)](https://www.xgorobot.com/), built to train and evaluate locomotion policies for quadruped robots (Mini2S / Mini2SW / Lite3) in MuJoCo simulation.
+**luwu_mjlab** is the MuJoCo reinforcement learning training project from [Luwu Dynamics (陆吾智能)](https://www.xgorobot.com/). It supports Mini2S, Mini2SW, Lite3, P1, Ranger, Rider2, Hover, and TARS.
 
 The project is based on **[mjlab](https://github.com/mujocolab/mjlab)** v1.6.0, which combines Isaac Lab-style APIs with GPU-accelerated MuJoCo Warp. luwu_mjlab extends mjlab with Luwu robot models and task configurations.
 
@@ -130,7 +130,7 @@ After installation completes, restart the runtime (Runtime → Restart and run a
 !python scripts/train.py Mini2S-Walk-Flat --env.scene.num-envs=4096 > output.log 2>&1 &
 
 %load_ext tensorboard
-%tensorboard --logdir ./logs/rsl_rl/mini2s_velocity_walk
+%tensorboard --logdir logs/rsl_rl/mini2s_velocity_walk
 ```
 
 ## Training
@@ -143,15 +143,26 @@ python scripts/train.py Mini2S-Walk-Flat --env.scene.num-envs 4096
 python scripts/train.py Mini2S-Turn-Flat --env.scene.num-envs 4096
 ```
 
-Registered Mini2S tasks:
+This project registers **16 tasks** with mjlab. Run `python scripts/list_envs.py` to list them. Use the same task ID for training and playback. All tasks use mjlab's `ManagerBasedRlEnv` and MuJoCo Warp.
 
 | Task ID | Description |
 |---|---|
-| `Mini2S-Walk-Flat` | Flat-terrain velocity tracking (walking) |
-| `Mini2S-Turn-Flat` | Flat-terrain recovery / turn-over |
-| `Mini2SW-Walk-Flat` | Mini2SW wheeled variant — walking |
-| `Mini2SW-Turn-Flat` | Mini2SW wheeled variant — recovery |
-| `Lite3-Walk-Flat` | Lite3 walking |
+| `Mini2S-Walk-Flat` | Mini2S flat-terrain walking velocity tracking |
+| `Mini2S-Turn-Flat` | Mini2S flat-terrain rollover recovery |
+| `Mini2SW-Walk-Flat` | Mini2SW wheel-leg flat-terrain velocity tracking |
+| `Mini2SW-Turn-Flat` | Mini2SW wheel-leg flat-terrain rollover recovery |
+| `Lite3-Walk-Flat` | Lite3 flat-terrain walking velocity tracking |
+| `P1-Walk-Flat` | P1 flat-terrain walking |
+| `P1-Turn-Flat` | P1 flat-terrain rollover recovery |
+| `XgoRanger-Velocity-Flat` | Ranger flat-terrain velocity tracking |
+| `XgoRanger-Locomotion-Flat` | Ranger flat-terrain wheel-leg locomotion |
+| `XgoRanger-Recovery-Flat` | Ranger rollover recovery after random falls |
+| `XgoRanger-Standing-Recovery-Flat` | Ranger standing recovery after a fall |
+| `XgoRanger-Forward-Roll-Flat` | Ranger forward roll |
+| `XgoRanger-Backward-Roll-Flat` | Ranger backward roll |
+| `Rider2-Balance-Flat` | Rider2 flat-terrain self-balancing |
+| `Hover-Balance-Flat` | Hover two-wheel self-balancing, forward and backward motion, and turning |
+| `Tars-Getup` | TARS fall recovery and get-up |
 
 Two-stage tyro CLI: first argument selects a task, remaining arguments override `TrainConfig` fields (a frozen dataclass holding `env` + `agent`).
 
@@ -163,22 +174,10 @@ Common options:
 |---|---|
 | `--env.scene.num-envs 4096` | Number of parallel environments |
 | `--agent.max-iterations 10000` | Training iterations |
-| `--agent.resume` | Resume from latest checkpoint (regex match) |
+| `--agent.resume True` | Resume from latest checkpoint (regex match) |
 | `--motion-file <path>` | Required for tracking tasks |
 | `--video` | Record training videos |
 | `--gpu-ids all` / `[0,1]` | GPU selection |
-
-### Rider2 and Tars training
-
-Run from the repository root after setting up the [task environments](doc/native_tasks.md#环境).
-
-```bash
-git submodule update --init
-python scripts/train.py Rider2-Balance-Flat --output "$PWD/logs/rider2"
-python scripts/train.py Tars-Getup --out "$PWD/logs/tars-getup"
-```
-
-Append `--help` to a task command to see its options.
 
 ## Evaluation
 
@@ -221,6 +220,8 @@ src/
     mini2s/               # Mini2S MJCF XML, meshes, config constants
     mini2sw/              # Mini2SW wheeled variant
     lite3/                # Lite3
+    p1/                   # P1
+    xgoranger/            # XGO Ranger
   assets/motions/          # Reference motion files for tracking tasks (.npz)
   tasks/
     __init__.py            # Auto-registers tasks via import_packages()
@@ -235,10 +236,10 @@ src/
       mdp/                          # observations, rewards, terminations, curriculums, commands
       rl/runner.py                  # VelocityOnPolicyRunner (ONNX export)
     tracking/              # Motion-imitation tracking task (mirrors velocity/ structure)
+    recovery/              # Ranger rollover and get-up tasks
+    hover/                 # Hover balance task
     rider2/
-      training/train2.py
     tars/
-      tars_rl/rl/ppo_getup.py
 ```
 
 ## Key Dependencies
@@ -255,6 +256,8 @@ Python **3.11**, versions pinned in `setup.py`:
 
 ## Logging & Checkpoints
 
+New runs are saved to `logs/rsl_rl/` inside the checkout and ignored by Git. Set `LUWU_MJLAB_RUNS` to change this location. The Warp implementations of Rider2, Hover and TARS require new training runs because their observations and controls have changed.
+
 - Path: `logs/rsl_rl/<experiment_name>/<timestamp>/`; checkpoints: `model_<iteration>.pt`
 - Mini2S walking: `logs/rsl_rl/mini2s_velocity_walk/`
 - Mini2S recovery: `logs/rsl_rl/mini2s_velocity_turn/`
@@ -266,3 +269,5 @@ Python **3.11**, versions pinned in `setup.py`:
 - [Luwu Dynamics website](https://www.xgorobot.com/)
 - [mjlab repository](https://github.com/mujocolab/mjlab)
 - [mjlab documentation](https://mujocolab.github.io/mjlab/)
+
+See [Ranger recovery](doc/xgoranger_recovery.md) for the task and model settings.

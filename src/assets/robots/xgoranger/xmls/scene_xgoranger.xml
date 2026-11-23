@@ -1,0 +1,16 @@
+<?xml version='1.0' encoding='utf-8'?>
+<mujoco model="xgoranger_scene">
+  <include file="xgoranger.xml" />
+  <option timestep=".002" integrator="implicitfast" />
+  <visual>
+    <headlight ambient=".4 .4 .4" diffuse=".7 .7 .7" />
+    <global azimuth="130" elevation="-20" />
+  </visual>
+  <worldbody>
+    <light pos="0 0 1.5" dir="0 0 -1" directional="true" />
+    <geom name="floor" type="plane" size="2 2 .05" rgba=".25 .3 .35 1" contype="2" conaffinity="1" priority="1" friction=".6 .005 .0001" />
+  </worldbody>
+  <keyframe>
+    <key name="home" qpos="0 0 0.15780914702980042 1 0 0 0 -1.1415 0.29070000000000001 0 -1.1415 0.29070000000000001 0" ctrl="-1.1415 0.29070000000000001 -1.1415 0.29070000000000001 0 0" />
+  </keyframe>
+</mujoco>

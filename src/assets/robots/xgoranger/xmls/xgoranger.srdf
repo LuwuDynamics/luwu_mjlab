@@ -1,0 +1,40 @@
+<?xml version='1.0' encoding='utf-8'?>
+<robot name="XGO_Ranger">
+  <group name="all_joints">
+    <joint name="body2Rshoulder" />
+    <joint name="Rshoulder2leg" />
+    <joint name="body2Lshoulder" />
+    <joint name="Lshoulder2leg" />
+    <joint name="Rleg2wheel" />
+    <joint name="Lleg2wheel" />
+  </group>
+  <group_state name="home" group="all_joints">
+    <joint name="body2Rshoulder" value="-1.1415" />
+    <joint name="Rshoulder2leg" value="0.29070000000000001" />
+    <joint name="body2Lshoulder" value="-1.1415" />
+    <joint name="Lshoulder2leg" value="0.29070000000000001" />
+    <joint name="Rleg2wheel" value="0" />
+    <joint name="Lleg2wheel" value="0" />
+  </group_state>
+  <disable_collisions link1="base_link" link2="R_shoulder" reason="No robot self collision" />
+  <disable_collisions link1="base_link" link2="R_leg" reason="No robot self collision" />
+  <disable_collisions link1="base_link" link2="R_wheel" reason="No robot self collision" />
+  <disable_collisions link1="base_link" link2="L_shoulder" reason="No robot self collision" />
+  <disable_collisions link1="base_link" link2="L_leg" reason="No robot self collision" />
+  <disable_collisions link1="base_link" link2="L_wheel" reason="No robot self collision" />
+  <disable_collisions link1="R_shoulder" link2="R_leg" reason="No robot self collision" />
+  <disable_collisions link1="R_shoulder" link2="R_wheel" reason="No robot self collision" />
+  <disable_collisions link1="R_shoulder" link2="L_shoulder" reason="No robot self collision" />
+  <disable_collisions link1="R_shoulder" link2="L_leg" reason="No robot self collision" />
+  <disable_collisions link1="R_shoulder" link2="L_wheel" reason="No robot self collision" />
+  <disable_collisions link1="R_leg" link2="R_wheel" reason="No robot self collision" />
+  <disable_collisions link1="R_leg" link2="L_shoulder" reason="No robot self collision" />
+  <disable_collisions link1="R_leg" link2="L_leg" reason="No robot self collision" />
+  <disable_collisions link1="R_leg" link2="L_wheel" reason="No robot self collision" />
+  <disable_collisions link1="R_wheel" link2="L_shoulder" reason="No robot self collision" />
+  <disable_collisions link1="R_wheel" link2="L_leg" reason="No robot self collision" />
+  <disable_collisions link1="R_wheel" link2="L_wheel" reason="No robot self collision" />
+  <disable_collisions link1="L_shoulder" link2="L_leg" reason="No robot self collision" />
+  <disable_collisions link1="L_shoulder" link2="L_wheel" reason="No robot self collision" />
+  <disable_collisions link1="L_leg" link2="L_wheel" reason="No robot self collision" />
+</robot>

@@ -1,0 +1,12 @@
+XGO-Rider2 CAD assets
+SPDX-License-Identifier: CC-BY-NC-4.0
+
+The STL meshes and rider_measured_cad.xml in this directory are based on the
+XGO-Rider2 CAD assets by Luwu Dynamics, distributed with xgorider2_rl.
+Source and attribution: https://github.com/LuwuDynamics/xgorider2_rl
+
+The MJCF was adapted for MuJoCo Warp training, including changes to simulator
+options and wheel actuator parameters. The display meshes are unchanged.
+
+Creative Commons Attribution-NonCommercial 4.0 International:
+https://creativecommons.org/licenses/by-nc/4.0/legalcode

@@ -13,10 +13,11 @@ from mjlab.envs import ManagerBasedRlEnv
 from mjlab.rl import MjlabOnPolicyRunner, RslRlVecEnvWrapper
 from mjlab.tasks.registry import list_tasks, load_env_cfg, load_rl_cfg, load_runner_cls
 from mjlab.tasks.tracking.mdp import MotionCommandCfg
-from mjlab.utils.os import get_checkpoint_path
 from mjlab.utils.torch import configure_torch_backends
 from mjlab.utils.wrappers import VideoRecorder
 from mjlab.viewer import NativeMujocoViewer, ViserPlayViewer
+
+from src.run_paths import experiment_log_dir, find_checkpoint
 
 
 @dataclass(frozen=True)
@@ -24,7 +25,7 @@ class PlayConfig:
   agent: Literal["zero", "random", "trained"] = "trained"
   checkpoint_file: str | None = None
   load_run: str = ".*"
-  """Regex matching run directory under logs/rsl_rl/<experiment_name>/."""
+  """Regex matching a run directory for this experiment."""
   load_checkpoint: str = "model_.*.pt"
   """Regex matching checkpoint filename."""
   motion_file: str | None = None
@@ -46,9 +47,8 @@ class PlayConfig:
 def run_play(task_id: str, cfg: PlayConfig):
   configure_torch_backends()
 
-  device = cfg.device or ("cuda:0" if torch.cuda.is_available() else "cpu")
-
   env_cfg = load_env_cfg(task_id, play=True)
+  device = cfg.device or ("cuda:0" if torch.cuda.is_available() else "cpu")
   agent_cfg = load_rl_cfg(task_id)
 
   DUMMY_MODE = cfg.agent in {"zero", "random"}
@@ -85,15 +85,15 @@ def run_play(task_id: str, cfg: PlayConfig):
   log_dir: Path | None = None
   resume_path: Path | None = None
   if TRAINED_MODE:
-    log_root_path = (Path("logs") / "rsl_rl" / agent_cfg.experiment_name).resolve()
+    log_root_path = experiment_log_dir(agent_cfg.experiment_name)
     if cfg.checkpoint_file is not None:
       resume_path = Path(cfg.checkpoint_file)
       if not resume_path.exists():
         raise FileNotFoundError(f"Checkpoint file not found: {resume_path}")
       print(f"[INFO]: Loading checkpoint: {resume_path.name}")
     else:
-      resume_path = get_checkpoint_path(
-        log_root_path, cfg.load_run, cfg.load_checkpoint
+      resume_path = find_checkpoint(
+        log_root_path, agent_cfg.experiment_name, cfg.load_run, cfg.load_checkpoint,
       )
       print(f"[INFO]: Loading latest checkpoint: {resume_path}")
     log_dir = resume_path.parent
@@ -158,24 +158,14 @@ def run_play(task_id: str, cfg: PlayConfig):
   else:
     resolved_viewer = cfg.viewer
 
-  if resolved_viewer == "native":
-    NativeMujocoViewer(env, policy).run()
-  elif resolved_viewer == "viser":
-    ViserPlayViewer(env, policy).run()
-  else:
-    raise RuntimeError(f"Unsupported viewer backend: {resolved_viewer}")
-
-  env.close()
+  viewer_cls = NativeMujocoViewer if resolved_viewer == "native" else ViserPlayViewer
+  try:
+    viewer_cls(env, policy).run()
+  finally:
+    env.close()
 
 
 def main():
-  if __package__:
-    from .native_task import dispatch
-  else:
-    from native_task import dispatch
-
-  dispatch("play")
-
   # Parse first argument to choose the task.
   # Import tasks to populate the registry.
   import mjlab.tasks  # noqa: F401

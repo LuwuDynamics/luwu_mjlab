@@ -1,6 +1,6 @@
 # luwu_mjlab
 
-**luwu_mjlab** 是 [陆吾智能（Luwu Dynamics）](https://www.xgorobot.com/) 的强化学习训练环境，基于 MuJoCo 仿真训练四足机器人（Mini2S / Mini2SW / Lite3）的运动控制策略。
+**luwu_mjlab** 是[陆吾智能（Luwu Dynamics）](https://www.xgorobot.com/)的 MuJoCo 强化学习训练项目，覆盖 Mini2S、Mini2SW、Lite3、P1、Ranger、Rider2、Hover 和 TARS。
 
 底层框架 **[mjlab](https://github.com/mujocolab/mjlab)** v1.6.0，融合 Isaac Lab 风格 API 与 GPU 加速的 MuJoCo Warp。本项目在其基础上扩展了陆吾机器人模型和任务配置。
 
@@ -128,7 +128,7 @@ Colab 提供免费 T4 GPU，无需本地环境即可运行训练和可视化。
 !python scripts/train.py Mini2S-Walk-Flat --env.scene.num-envs=4096 > output.log 2>&1 &
 
 %load_ext tensorboard
-%tensorboard --logdir ./logs/rsl_rl/mini2s_velocity_walk
+%tensorboard --logdir logs/rsl_rl/mini2s_velocity_walk
 ```
 
 ## 训练
@@ -141,15 +141,26 @@ python scripts/train.py Mini2S-Walk-Flat --env.scene.num-envs 4096
 python scripts/train.py Mini2S-Turn-Flat --env.scene.num-envs 4096
 ```
 
-已注册的 Mini2S 相关任务：
+本项目在 mjlab 中注册了 **16 个任务**。运行 `python scripts/list_envs.py` 可查看任务。训练和回放使用同一个任务 ID。 所有任务均通过 mjlab 的 `ManagerBasedRlEnv` 在 MuJoCo Warp 中运行。
 
 | 任务 ID | 说明 |
 |---|---|
-| `Mini2S-Walk-Flat` | Mini2S 平地速度跟踪（行走） |
-| `Mini2S-Turn-Flat` | Mini2S 平地翻身/恢复 |
-| `Mini2SW-Walk-Flat` | Mini2SW 轮足版 — 行走 |
-| `Mini2SW-Turn-Flat` | Mini2SW 轮足版 — 翻身/恢复 |
-| `Lite3-Walk-Flat` | Lite3 行走 |
+| `Mini2S-Walk-Flat` | Mini2S 平地行走速度跟踪 |
+| `Mini2S-Turn-Flat` | Mini2S 平地翻身恢复 |
+| `Mini2SW-Walk-Flat` | Mini2SW 轮足版平地速度跟踪 |
+| `Mini2SW-Turn-Flat` | Mini2SW 轮足版平地翻身恢复 |
+| `Lite3-Walk-Flat` | Lite3 平地行走速度跟踪 |
+| `P1-Walk-Flat` | P1 平地行走 |
+| `P1-Turn-Flat` | P1 平地翻身恢复 |
+| `XgoRanger-Velocity-Flat` | Ranger 平地速度跟踪 |
+| `XgoRanger-Locomotion-Flat` | Ranger 平地轮足运动控制 |
+| `XgoRanger-Recovery-Flat` | Ranger 随机跌落后的翻身恢复 |
+| `XgoRanger-Standing-Recovery-Flat` | Ranger 跌倒后恢复站立 |
+| `XgoRanger-Forward-Roll-Flat` | Ranger 前滚 |
+| `XgoRanger-Backward-Roll-Flat` | Ranger 后滚 |
+| `Rider2-Balance-Flat` | Rider2 平地自平衡 |
+| `Hover-Balance-Flat` | Hover 双轮自平衡、前后行驶和转向 |
+| `Tars-Getup` | TARS 跌倒起身 |
 
 CLI 两阶段解析：第一参数选任务 → 剩余参数覆盖 `TrainConfig`（冻结数据类：`env` + `agent`）。
 
@@ -161,22 +172,10 @@ CLI 两阶段解析：第一参数选任务 → 剩余参数覆盖 `TrainConfig`
 |---|---|
 | `--env.scene.num-envs 4096` | 并行环境数 |
 | `--agent.max-iterations 10000` | 训练迭代数 |
-| `--agent.resume` | 从最新检查点恢复（regex 匹配） |
+| `--agent.resume True` | 从最新检查点恢复（regex 匹配） |
 | `--motion-file <路径>` | 跟踪任务必填 |
 | `--video` | 录制训练视频 |
 | `--gpu-ids all` / `[0,1]` | GPU 选择 |
-
-### Rider2 与 Tars 训练入口
-
-配置好[任务环境](doc/native_tasks.md#环境)后，在仓库根目录运行。
-
-```bash
-git submodule update --init
-python scripts/train.py Rider2-Balance-Flat --output "$PWD/logs/rider2"
-python scripts/train.py Tars-Getup --out "$PWD/logs/tars-getup"
-```
-
-在任务命令后加 `--help` 可查看参数。
 
 ## 验证
 
@@ -219,6 +218,8 @@ src/
     mini2s/               # Mini2S MJCF XML、网格、配置常量
     mini2sw/              # Mini2SW 轮足版
     lite3/                # Lite3
+    p1/                   # P1
+    xgoranger/            # XGO Ranger
   assets/motions/          # 跟踪任务参考动作文件 (.npz)
   tasks/
     __init__.py            # import_packages() 自动扫描注册
@@ -233,10 +234,10 @@ src/
       mdp/                          # observations, rewards, terminations, curriculums, commands
       rl/runner.py                  # VelocityOnPolicyRunner (ONNX 导出)
     tracking/              # 动作模仿跟踪任务（结构同 velocity/）
+    recovery/              # Ranger 翻身和起身任务
+    hover/                 # Hover 平衡任务
     rider2/
-      training/train2.py
     tars/
-      tars_rl/rl/ppo_getup.py
 ```
 
 ## 关键依赖
@@ -253,6 +254,8 @@ Python **3.11**，全部锁定版本（`setup.py`）：
 
 ## 日志与检查点
 
+新训练结果默认写入仓库内的 `logs/rsl_rl/`，Git 会忽略该目录。可通过 `LUWU_MJLAB_RUNS` 指定目录。Rider2、Hover 和 TARS 的 Warp 任务使用新的观测和控制实现，需要从新的训练运行开始。
+
 - 路径：`logs/rsl_rl/<实验名>/<时间戳>/`；检查点：`model_<迭代数>.pt`
 - Mini2S 行走：`logs/rsl_rl/mini2s_velocity_walk/`
 - Mini2S 翻身/恢复：`logs/rsl_rl/mini2s_velocity_turn/`
@@ -264,3 +267,5 @@ Python **3.11**，全部锁定版本（`setup.py`）：
 - [陆吾智能官网](https://www.xgorobot.com/)
 - [mjlab 官方仓库](https://github.com/mujocolab/mjlab)
 - [mjlab 文档](https://mujocolab.github.io/mjlab/)
+
+Ranger 任务和模型参数见 [Ranger 翻身任务](doc/xgoranger_recovery.md)。

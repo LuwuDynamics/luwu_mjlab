@@ -1,0 +1,88 @@
+<mujoco model="P1">
+  <compiler angle="radian" meshdir="assets" autolimits="true" />
+  <default>
+    <default class="robot">
+      <!-- Joint user[0] is the speed limit in rad/s, enforced by view.step_simulation. -->
+      <joint type="hinge" damping="0.04" frictionloss="0.001" armature="0.002" user="4" actuatorfrcrange="-0.3 0.3" />
+      <default class="visual">
+        <geom type="mesh" group="2" contype="0" conaffinity="0" />
+      </default>
+      <default class="collision">
+        <geom type="mesh" group="3" contype="1" conaffinity="2" />
+      </default>
+    </default>
+    <default class="joint_motor">
+      <position kp="0.6" inheritrange="1" forcerange="-0.3 0.3" />
+    </default>
+  </default>
+  <asset>
+    <mesh name="upperbody" file="upperbody.stl" />
+    <mesh name="lfleg" file="lfleg.stl" />
+    <mesh name="rfleg" file="rfleg.stl" />
+    <mesh name="lowerbody" file="lowerbody.stl" />
+    <mesh name="lbleg" file="lbleg.stl" />
+    <mesh name="rbleg" file="rbleg.stl" />
+  </asset>
+  <worldbody>
+    <body name="upperbody" childclass="robot" pos="0 0 0.0738912677396">
+      <freejoint name="floating_base" />
+      <inertial pos="0.00470380651094184 -0.00145414777261893 -0.0147302731135198" mass="0.077" fullinertia="1.74871681640292E-05 1.33249180972728E-05 2.27922183338899E-05 -4.34903649993983E-09 9.66371953184679E-07 2.3185291622712E-08" />
+      <site name="imu" pos="0 0 0" size="0.001" />
+      <geom name="upperbody_visual" class="visual" mesh="upperbody" rgba="0.337254901960784 0.329411764705882 0.63921568627451 1" />
+      <geom name="upperbody_collision" class="collision" mesh="upperbody" rgba="0.337254901960784 0.329411764705882 0.63921568627451 0.5" />
+      <body name="lfleg" pos="0.013521 0.027283 -0.033054" quat="0.97803091472414827 1.6263032587282567e-19 0.20845544813424416 0.001362346137114468">
+        <joint name="fl_leg" axis="0 -0.99998 -0.0065353" range="-2.5 2.5" />
+        <inertial pos="0.00378106387227313 0.00633346387853544 -0.00854375656064969" mass="0.00387503915481471" fullinertia="5.03263314768421E-07 6.33286210150635E-07 1.61551028956525E-07 -9.73150675809013E-09 1.88305594889709E-07 2.19584511955612E-08" />
+        <geom name="lfleg_visual" class="visual" mesh="lfleg" rgba="1 1 1 1" />
+        <geom name="lfleg_collision" class="collision" mesh="lfleg" rgba="1 1 1 0.5" />
+        <site name="fl" pos="0.015102 0.006687 -0.035415" size="0.001" />
+      </body>
+      <body name="rfleg" pos="0.013521 -0.030117 -0.033054" quat="0.97803091472414827 1.6263032587282567e-19 0.20845544813424416 0.001362346137114468">
+        <joint name="fr_leg" axis="0 -0.99998 -0.0065353" range="-2.5 2.5" />
+        <inertial pos="0.00377997628591707 -0.0062765462685303 -0.00877377881143305" mass="0.00387439060419672" fullinertia="5.03091828781058E-07 6.33374423912353E-07 1.61271199864438E-07 8.4878707453249E-09 1.88330691312636E-07 -1.88809134789554E-08" />
+        <geom name="rfleg_visual" class="visual" mesh="rfleg" rgba="0.207843137254902 0.517647058823529 0.517647058823529 1" />
+        <geom name="rfleg_collision" class="collision" mesh="rfleg" rgba="0.207843137254902 0.517647058823529 0.517647058823529 0.5" />
+        <site name="fr" pos="0.015040 -0.006553 -0.035637" size="0.001" />
+      </body>
+      <body name="lowerbody" pos="-0.013711 -0.001417 -0.033103">
+        <joint name="waist" axis="1 0 0" range="-0.7853981633974483 0.7853981633974483" />
+        <inertial pos="-0.0257191194427558 7.19835070433243E-05 0.00788916374610506" mass="0.070" fullinertia="8.32989966533968E-06 6.91754132506354E-06 1.31382459305995E-05 -2.35543508872802E-09 -8.31233970406757E-09 -1.37704817592953E-08" />
+        <geom name="lowerbody_visual" class="visual" mesh="lowerbody" rgba="0.576470588235294 0.227450980392157 0.0784313725490196 1" />
+        <geom name="lowerbody_collision" class="collision" mesh="lowerbody" rgba="0.576470588235294 0.227450980392157 0.0784313725490196 0.5" />
+        <body name="lbleg" pos="-0.034575 0.022899 0.00017956" quat="0.95533648912560598 -1.0842021724855044e-19 -0.2955186288802365 -0.00096567588035075252">
+          <joint name="rl_leg" axis="0 0.99999 0.0032677" range="-2.5 2.5" />
+          <inertial pos="-0.0055720187508153 0.00635467505294357 -0.00745871208661394" mass="0.00386978089586953" fullinertia="4.01003435903617E-07 6.28151288610287E-07 2.58893757622422E-07 1.53526254895706E-08 -2.41471717930852E-07 2.06828876100527E-08" />
+          <geom name="lbleg_visual" class="visual" mesh="lbleg" rgba="1 1 1 1" />
+          <geom name="lbleg_collision" class="collision" mesh="lbleg" rgba="1 1 1 0.5" />
+          <site name="rl" pos="-0.021270 0.006680 -0.031321" size="0.001" />
+        </body>
+        <body name="rbleg" pos="-0.034575 -0.022901 2.9903E-05" quat="0.95533648912560598 -1.0842021724855044e-19 -0.2955186288802365 -0.00096567588035075252">
+          <joint name="rr_leg" axis="0 0.99999 0.0032677" range="-2.5 2.5" />
+          <inertial pos="-0.00557237381397723 -0.00630492383243544 -0.00749954237667042" mass="0.00387040711720442" fullinertia="4.01110167554204E-07 6.28557331857669E-07 2.58691156741913E-07 -1.37759561085031E-08 -2.41627565441024E-07 -1.8265405293133E-08" />
+          <geom name="rbleg_visual" class="visual" mesh="rbleg" rgba="1 1 1 1" />
+          <geom name="rbleg_collision" class="collision" mesh="rbleg" rgba="1 1 1 0.5" />
+          <site name="rr" pos="-0.021360 -0.006451 -0.031386" size="0.001" />
+        </body>
+      </body>
+    </body>
+  </worldbody>
+  <contact>
+    <!-- Allow only the leg contacts across the two torso sections. -->
+    <pair name="fl_lowerbody" geom1="lfleg_collision" geom2="lowerbody_collision" condim="3" friction="0.6 0.6 0.005 0.0001 0.0001" />
+    <pair name="fr_lowerbody" geom1="rfleg_collision" geom2="lowerbody_collision" condim="3" friction="0.6 0.6 0.005 0.0001 0.0001" />
+    <pair name="rl_upperbody" geom1="lbleg_collision" geom2="upperbody_collision" condim="3" friction="0.6 0.6 0.005 0.0001 0.0001" />
+    <pair name="rr_upperbody" geom1="rbleg_collision" geom2="upperbody_collision" condim="3" friction="0.6 0.6 0.005 0.0001 0.0001" />
+  </contact>
+  <sensor>
+    <gyro name="imu_ang_vel" site="imu" />
+    <velocimeter name="imu_lin_vel" site="imu" />
+    <subtreeangmom name="root_angmom" body="upperbody" />
+  </sensor>
+  <actuator>
+    <position class="joint_motor" name="fl_leg" joint="fl_leg" />
+    <position class="joint_motor" name="fr_leg" joint="fr_leg" />
+    <position class="joint_motor" name="waist" joint="waist" />
+    <position class="joint_motor" name="rl_leg" joint="rl_leg" />
+    <position class="joint_motor" name="rr_leg" joint="rr_leg" />
+  </actuator>
+</mujoco>

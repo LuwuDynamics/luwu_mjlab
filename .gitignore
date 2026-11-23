@@ -10,3 +10,20 @@ __pycache__/
 *.pyd
 *.py[cod]
 *$py.class
+
+# Local MuJoCo diagnostics
+MUJOCO_LOG.TXT
+
+# Training outputs and local build/check files
+/runs/
+/policies/
+checkpoints/
+.venv/
+.pytest_cache/
+.ruff_cache/
+/build/
+/dist/
+*.log
+*.pt
+*.pth
+*.onnx

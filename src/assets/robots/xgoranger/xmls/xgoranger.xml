@@ -1,0 +1,111 @@
+<mujoco model="xgoranger">
+  <compiler angle="radian" meshdir="assets" autolimits="true" />
+  <!-- Leg zero pose (both sides): original first-joint angle = q + 1.25 rad;
+       original second-joint angle = q - 1 rad. Joint axes remain 0 -1 0.
+       Rebased joint and position-control limits: thigh [-120, 70] deg;
+       calf [-60, 55] deg. -->
+  <custom>
+    <!-- Nominal speed only: pure torque motors do not impose a hard qvel limit. -->
+    <numeric name="wheel_rated_speed_rad_s" data="52.35987755982988" />
+    <numeric name="head_battery_mass_box_size_xyz_m" data="0.049000000000000002 0.068000000000000005 0.017999999999999999" />
+    <numeric name="head_module_mass_box_size_xyz_m" data="0.021000000000000001 0.068000000000000005 0.053999999999999999" />
+  </custom>
+  <asset>
+    <mesh name="base_link" content_type="model/stl" file="base_link.stl" />
+    <mesh name="R_shoulder" content_type="model/stl" file="R_shoulder.stl" />
+    <mesh name="R_leg" content_type="model/stl" file="R_leg.stl" />
+    <mesh name="R_wheel" content_type="model/stl" file="R_wheel.stl" />
+    <mesh name="L_shoulder" content_type="model/stl" file="L_shoulder.stl" />
+    <mesh name="L_leg" content_type="model/stl" file="L_leg.stl" />
+    <mesh name="L_wheel" content_type="model/stl" file="L_wheel.stl" />
+  </asset>
+  <worldbody>
+    <body name="base_link" pos="0 0 0.15" childclass="robot">
+      <inertial pos="0.0071930626341742149 -8.0612184298030294e-06 -0.032696041632998017" quat="0.10874190258482844 0.69872803039061104 -0.69860509985109509 -0.10911119388371898" mass="0.13" diaginertia="8.9755854137803831e-05 0.0001574062630670177 0.00017920644652987897" />
+      <!-- Head mass: 130 g uniform-density STL convex hull plus two 60 g fixed inertial boxes. -->
+      <!-- Uniform box size xyz="0.049000000000000002 0.068000000000000005 0.017999999999999999" m; no visual or collision geoms. -->
+      <body name="head_battery_mass" pos="-0.0015 0 -0.025000000000000001">
+        <inertial pos="0 0 0" mass="0.06" diaginertia="2.474e-05 1.3625000000000003e-05 3.5125000000000007e-05" />
+      </body>
+      <!-- Uniform box size xyz="0.021000000000000001 0.068000000000000005 0.053999999999999999" m; no visual or collision geoms. -->
+      <body name="head_module_mass" pos="0.036499999999999998 0 -0.034000000000000002">
+        <inertial pos="0 0 0" mass="0.06" diaginertia="3.7700000000000002e-05 1.6784999999999999e-05 2.5325000000000006e-05" />
+      </body>
+
+      <body name="R_shoulder" pos="0.0011059 -0.070153 -0.045424" euler="0 -1.25 0">
+        <inertial pos="-0.0293619 0.0184833 -0.00643716" quat="0 0.581575 0 0.813493" mass="0.059999999999999998" diaginertia="2.2669935483870966e-06 2.1441677419354834e-06 8.2236483870967722e-07" />
+        <joint name="body2Rshoulder" pos="0 0 0" axis="0 -1 0" range="-2.0943951023931953 1.2217304763960306" actuatorfrcrange="-0.43 0.43" />
+        <body name="R_leg" pos="-0.056675 0 -0.019378" euler="0 1 0">
+          <inertial pos="0.0412377 0.0181971 -0.0183258" quat="0.502728 0.503258 0.497586 0.496391" mass="0.05" diaginertia="1.654328947368421e-05 1.5672171052631577e-05 2.0007368421052631e-06" />
+          <joint name="Rshoulder2leg" pos="0 0 0" axis="0 -1 0" range="-1.0471975511965976 0.95993108859688125" actuatorfrcrange="-0.43 0.43" />
+          <body name="R_wheel" pos="0.071083 -0.0096571 -0.017664">
+            <inertial pos="-1.07781e-07 0.00528662 1.64486e-07" quat="0.640988 0.298552 0.298551 0.64099" mass="0.13" diaginertia="1.3123066666666666e-05 7.1517766666666672e-06 7.1516466666666674e-06" />
+            <joint name="Rleg2wheel" pos="0 0 0" axis="0 -1 0" limited="false" damping="0.005" frictionloss="0.005" armature="0" actuatorfrclimited="true" actuatorfrcrange="-0.15 0.15" />
+            <geom type="mesh" rgba="0.792157 0.819608 0.933333 1" mesh="R_wheel" name="R_wheel_visual" class="visual" />
+            <geom type="mesh" rgba="0.792157 0.819608 0.933333 0.5" mesh="R_wheel" name="R_wheel_collision" contype="0" conaffinity="0" group="5" density="0" />
+            <geom name="R_leg_collision_cyl" class="collision" type="cylinder" pos="-8.2999999999999741e-05 0.014657099999999999 -0.00033599999999999949" size="0.025 0.02" zaxis="0 1 0" rgba="1 0.6 0.1 0.4" contype="1" conaffinity="0" />
+            <geom name="R_leg_collision_cyl2" class="collision" type="cylinder" pos="-8.2999999999999741e-05 0.0086571000000000009 -0.00033599999999999949" size="0.032 0.007" zaxis="0 1 0" rgba="1 0.6 0.1 0.4" contype="1" conaffinity="0" />
+          </body>
+          <geom type="mesh" rgba="0.792157 0.819608 0.933333 1" mesh="R_leg" name="R_leg_visual" class="visual" />
+          <geom name="R_leg_collision" class="collision" type="box" pos="-0.001 0.0186 -0.0177" size="0.009 0.0186 0.022" rgba="1 0.3 0.2 0.4" contype="1" conaffinity="0" />
+          <geom name="R_leg_collision2" class="collision" type="box" pos="0.02 0.0186 -0.0177" size="0.03 0.008 0.007" rgba="1 0.3 0.2 0.4" contype="1" conaffinity="0" />
+        </body>
+        <geom type="mesh" rgba="0.792157 0.819608 0.933333 1" mesh="R_shoulder" name="R_shoulder_visual" class="visual" />
+        <geom name="R_shoulder_collision" class="collision" type="box" pos="-0.0289 0.0164 -0.0081" size="0.0358 0.0165 0.0114" xyaxes="-0.9462 0 -0.3235 0 1 0" rgba="1 0.3 0.2 0.4" contype="1" conaffinity="0" />
+      </body>
+      <body name="L_shoulder" pos="0.0011059 0.070147 -0.045299" euler="0 -1.25 0">
+        <inertial pos="-0.0294494 -0.0184547 -0.00643693" quat="0 0.581584 0 0.813486" mass="0.059999999999999998" diaginertia="2.2669258064516126e-06 2.1441387096774189e-06 8.2229612903225807e-07" />
+        <joint name="body2Lshoulder" pos="0 0 0" axis="0 -1 0" range="-2.0943951023931953 1.2217304763960306" actuatorfrcrange="-0.43 0.43" />
+        <body name="L_leg" pos="-0.056675 0 -0.019378" euler="0 1 0">
+          <inertial pos="0.0417051 -0.0181886 -0.0185395" quat="0.496392 0.497583 0.503263 0.502725" mass="0.05" diaginertia="1.6536710526315792e-05 1.5668684210526316e-05 1.9974407894736839e-06" />
+          <joint name="Lshoulder2leg" pos="0 0 0" axis="0 -1 0" range="-1.0471975511965976 0.95993108859688125" actuatorfrcrange="-0.43 0.43" />
+          <body name="L_wheel" pos="0.071107 0.0096571 -0.017658">
+            <inertial pos="-2.23938e-05 -0.00528663 -5.46013e-06" quat="0.679552 -0.195472 -0.195473 0.679551" mass="0.13" diaginertia="1.3123066666666666e-05 7.1517874999999998e-06 7.1516141666666668e-06" />
+            <joint name="Lleg2wheel" pos="0 0 0" axis="0 -1 0" limited="false" damping="0.005" frictionloss="0.005" armature="0" actuatorfrclimited="true" actuatorfrcrange="-0.15 0.15" />
+            <geom type="mesh" rgba="0.792157 0.819608 0.933333 1" mesh="L_wheel" name="L_wheel_visual" class="visual" />
+            <geom type="mesh" rgba="0.792157 0.819608 0.933333 0.5" mesh="L_wheel" name="L_wheel_collision" contype="0" conaffinity="0" group="5" density="0" />
+            <geom name="L_leg_collision_cyl" class="collision" type="cylinder" pos="-0.00010700000000000986 -0.014657099999999999 -0.00034199999999999856" size="0.025 0.02" zaxis="0 1 0" rgba="1 0.6 0.1 0.4" contype="1" conaffinity="0" />
+            <geom name="L_leg_collision_cyl2" class="collision" type="cylinder" pos="-0.00010700000000000986 -0.0086571000000000009 -0.00034199999999999856" size="0.032 0.007" zaxis="0 1 0" rgba="1 0.6 0.1 0.4" contype="1" conaffinity="0" />
+          </body>
+          <geom type="mesh" rgba="0.792157 0.819608 0.933333 1" mesh="L_leg" name="L_leg_visual" class="visual" />
+          <geom name="L_leg_collision" class="collision" type="box" pos="-0.001 -0.0186 -0.0177" size="0.009 0.0186 0.022" rgba="1 0.3 0.2 0.4" contype="1" conaffinity="0" />
+          <geom name="L_leg_collision2" class="collision" type="box" pos="0.02 -0.0186 -0.0177" size="0.03 0.008 0.007" rgba="1 0.3 0.2 0.4" contype="1" conaffinity="0" />
+        </body>
+        <geom type="mesh" rgba="0.792157 0.819608 0.933333 1" mesh="L_shoulder" name="L_shoulder_visual" class="visual" />
+        <geom name="L_shoulder_collision" class="collision" type="box" pos="-0.0289 -0.0164 -0.0081" size="0.0358 0.0165 0.0113" xyaxes="-0.9462 0 -0.3235 0 1 0" rgba="1 0.3 0.2 0.4" contype="1" conaffinity="0" />
+      </body>
+      <freejoint name="floating_base" />
+      <geom type="mesh" rgba="1 1 1 1" mesh="base_link" name="base_link_visual" class="visual" />
+      <geom name="base_link_collision" class="collision" type="box" pos="0.01 0 -0.0329" size="0.038 0.0340 0.0329" rgba="1 0.3 0.2 0.4" contype="1" conaffinity="0" />
+      <geom name="base_link_collision_shoulder" class="collision" type="box" pos="0.0075 0 -0.0329" size="0.013 0.07 0.013" rgba="1 0.3 0.2 0.4" contype="1" conaffinity="0" />
+      <site name="imu" pos="0 0 0" size="0.005" group="4" />
+    </body>
+  </worldbody>
+  <default>
+    <default class="robot">
+      <joint damping="0.04" frictionloss="0.001" armature="0.0025" />
+      <position kp="1.15" kv="0" forcerange="-0.43 0.43" ctrllimited="false" />
+      <default class="visual">
+        <geom type="mesh" contype="0" conaffinity="0" group="2" density="0" />
+      </default>
+      <default class="collision">
+        <geom type="mesh" contype="1" conaffinity="0" group="3" density="0" condim="3" friction="0.6 0.005 0.0001" />
+      </default>
+    </default>
+  </default>
+  <sensor>
+    <gyro name="imu_ang_vel" site="imu" />
+    <velocimeter name="imu_lin_vel" site="imu" />
+    <subtreeangmom name="root_angmom" body="base_link" />
+  </sensor>
+  <actuator>
+    <position class="robot" name="body2Rshoulder" joint="body2Rshoulder" ctrllimited="true" ctrlrange="-2.0943951023931953 1.2217304763960306" />
+    <position class="robot" name="Rshoulder2leg" joint="Rshoulder2leg" ctrllimited="true" ctrlrange="-1.0471975511965976 0.95993108859688125" />
+    <position class="robot" name="body2Lshoulder" joint="body2Lshoulder" ctrllimited="true" ctrlrange="-2.0943951023931953 1.2217304763960306" />
+    <position class="robot" name="Lshoulder2leg" joint="Lshoulder2leg" ctrllimited="true" ctrlrange="-1.0471975511965976 0.95993108859688125" />
+    <!-- Direct wheel torque control: ctrl is joint torque in N*m, gear=1.
+         Rated wheel speed is metadata below; no velocity feedback is applied. -->
+    <motor name="Rleg2wheel" joint="Rleg2wheel" gear="1" ctrllimited="true" ctrlrange="-0.15 0.15" forcelimited="true" forcerange="-0.15 0.15" />
+    <motor name="Lleg2wheel" joint="Lleg2wheel" gear="1" ctrllimited="true" ctrlrange="-0.15 0.15" forcelimited="true" forcerange="-0.15 0.15" />
+  </actuator>
+</mujoco>

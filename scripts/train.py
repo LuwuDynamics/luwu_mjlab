@@ -15,9 +15,11 @@ from mjlab.rl import MjlabOnPolicyRunner, RslRlBaseRunnerCfg, RslRlVecEnvWrapper
 from mjlab.tasks.registry import list_tasks, load_env_cfg, load_rl_cfg, load_runner_cls
 from mjlab.tasks.tracking.mdp import MotionCommandCfg
 from mjlab.utils.gpu import select_gpus
-from mjlab.utils.os import dump_yaml, get_checkpoint_path
+from mjlab.utils.os import dump_yaml
 from mjlab.utils.torch import configure_torch_backends
 from mjlab.utils.wrappers import VideoRecorder
+
+from src.run_paths import experiment_log_dir, find_checkpoint
 
 DEFAULT_NUM_ENVS = 4096
 
@@ -37,8 +39,8 @@ class TrainConfig:
   @staticmethod
   def from_task(task_id: str) -> "TrainConfig":
     env_cfg = load_env_cfg(task_id)
-    env_cfg.scene.num_envs = DEFAULT_NUM_ENVS
     agent_cfg = load_rl_cfg(task_id)
+    env_cfg.scene.num_envs = DEFAULT_NUM_ENVS
     return TrainConfig(env=env_cfg, agent=agent_cfg)
 
 
@@ -96,14 +98,11 @@ def run_train(task_id: str, cfg: TrainConfig, log_dir: Path) -> None:
     cfg=cfg.env, device=device, render_mode="rgb_array" if cfg.video else None
   )
 
-  log_root_path = log_dir.parent  # Go up from specific run dir to experiment dir.
-
   resume_path: Path | None = None
   if cfg.agent.resume:
-      # Load checkpoint from local filesystem.
-      resume_path = get_checkpoint_path(
-        log_root_path, cfg.agent.load_run, cfg.agent.load_checkpoint
-      )
+    resume_path = find_checkpoint(
+      log_dir.parent, cfg.agent.experiment_name, cfg.agent.load_run, cfg.agent.load_checkpoint,
+    )
 
   # Only record videos on rank 0 to avoid multiple workers writing to the same files.
   if cfg.video and rank == 0:
@@ -149,8 +148,7 @@ def launch_training(task_id: str, args: TrainConfig | None = None):
   args = args or TrainConfig.from_task(task_id)
 
   # Create log directory once before launching workers.
-  log_root_path = Path("logs") / "rsl_rl" / args.agent.experiment_name
-  log_root_path.resolve()
+  log_root_path = experiment_log_dir(args.agent.experiment_name)
   log_dir_name = datetime.now().strftime("%Y-%m-%d_%H-%M-%S")
   if args.agent.run_name:
     log_dir_name += f"_{args.agent.run_name}"
@@ -196,13 +194,6 @@ def launch_training(task_id: str, args: TrainConfig | None = None):
 
 
 def main():
-  if __package__:
-    from .native_task import dispatch
-  else:
-    from native_task import dispatch
-
-  dispatch("train")
-
   # Parse first argument to choose the task.
   # Import tasks to populate the registry.
   import mjlab.tasks  # noqa: F401

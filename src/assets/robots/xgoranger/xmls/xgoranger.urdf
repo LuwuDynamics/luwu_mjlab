@@ -1,0 +1,261 @@
+<?xml version='1.0' encoding='utf-8'?>
+<robot name="XGO_Ranger">
+  <link name="base_link">
+    <inertial>
+      <origin xyz="0.0071930626341742149 -8.0612184298030294e-06 -0.032696041632998017" rpy="0 0 0" />
+      <mass value="0.13" />
+      <inertia ixx="0.00015942643132700379" ixy="2.9313401146294749e-09" ixz="6.321313215671477e-06" iyy="8.9755879852296134e-05" iyz="-4.6880271092023073e-08" izz="0.00017718625255540066" />
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="assets/base_link.stl" />
+      </geometry>
+      <material name="">
+        <color rgba="1 1 1 1" />
+      </material>
+    </visual>
+    <collision name="base_link_collision">
+      <origin xyz="0.01 0 -0.032899999999999999" rpy="0 0 0" />
+      <geometry>
+        <box size="0.075999999999999998 0.068000000000000005 0.065799999999999997" />
+      </geometry>
+    </collision>
+    <collision name="base_link_collision_shoulder">
+      <origin xyz="0.0074999999999999997 0 -0.032899999999999999" rpy="0 0 0" />
+      <geometry>
+        <box size="0.025999999999999999 0.14000000000000001 0.025999999999999999" />
+      </geometry>
+    </collision>
+  </link>
+  <!-- Uniform box size xyz="0.049000000000000002 0.068000000000000005 0.017999999999999999" m; inertial only. -->
+  <link name="head_battery_mass">
+    <inertial>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <mass value="0.06" />
+      <inertia ixx="2.474e-05" ixy="0" ixz="0" iyy="1.3625000000000003e-05" iyz="0" izz="3.5125000000000007e-05" />
+    </inertial>
+  </link>
+  <joint name="base_to_head_battery_mass" type="fixed">
+    <origin xyz="-0.0015 0 -0.025000000000000001" rpy="0 0 0" />
+    <parent link="base_link" />
+    <child link="head_battery_mass" />
+  </joint>
+  <!-- Uniform box size xyz="0.021000000000000001 0.068000000000000005 0.053999999999999999" m; inertial only. -->
+  <link name="head_module_mass">
+    <inertial>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <mass value="0.06" />
+      <inertia ixx="3.7700000000000002e-05" ixy="0" ixz="0" iyy="1.6784999999999999e-05" iyz="0" izz="2.5325000000000006e-05" />
+    </inertial>
+  </link>
+  <joint name="base_to_head_module_mass" type="fixed">
+    <origin xyz="0.036499999999999998 0 -0.034000000000000002" rpy="0 0 0" />
+    <parent link="base_link" />
+    <child link="head_module_mass" />
+  </joint>
+  <link name="R_shoulder">
+    <inertial>
+      <origin xyz="-0.0293619 0.018483300000000001 -0.0064371599999999999" rpy="0 0 0" />
+      <mass value="0.059999999999999998" />
+      <inertia ixx="9.7358705996678906e-07" ixy="0" ixz="-4.4225761968255528e-07" iyy="2.1441677419354843e-06" iyz="0" izz="2.1157713271299852e-06" />
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="assets/R_shoulder.stl" />
+      </geometry>
+      <material name="">
+        <color rgba="0.792156862745098 0.819607843137255 0.933333333333333 1" />
+      </material>
+    </visual>
+    <collision name="R_shoulder_collision">
+      <origin xyz="-0.028899999999999999 0.016400000000000001 -0.0080999999999999996" rpy="3.1415926535897931 0.32943516957842056 3.1415926535897931" />
+      <geometry>
+        <box size="0.071599999999999997 0.033000000000000002 0.022800000000000001" />
+      </geometry>
+    </collision>
+  </link>
+  <joint name="body2Rshoulder" type="revolute">
+    <origin xyz="0.0011058999999999999 -0.070152999999999993 -0.045423999999999999" rpy="0 -1.25 0" />
+    <parent link="base_link" />
+    <child link="R_shoulder" />
+    <axis xyz="0 -1 0" />
+    <limit lower="-2.0943951023931953" upper="1.2217304763960306" effort="0.42999999999999999" velocity="inf" />
+    <dynamics damping="0.040000000000000001" friction="0.001" />
+  </joint>
+  <link name="R_leg">
+    <inertial>
+      <origin xyz="0.041237700000000002 0.018197100000000001 -0.0183258" rpy="0 0 0" />
+      <mass value="0.05" />
+      <inertia ixx="2.0028747026239404e-06" ixy="1.746328014433333e-07" ixz="2.3519403857969754e-08" iyy="1.6541191707305568e-05" iyz="-8.7082181923554247e-10" izz="1.567213095849154e-05" />
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="assets/R_leg.stl" />
+      </geometry>
+      <material name="">
+        <color rgba="0.792156862745098 0.819607843137255 0.933333333333333 1" />
+      </material>
+    </visual>
+    <collision name="R_leg_collision">
+      <origin xyz="-0.001 0.018599999999999998 -0.0177" rpy="0 0 0" />
+      <geometry>
+        <box size="0.017999999999999999 0.037199999999999997 0.043999999999999997" />
+      </geometry>
+    </collision>
+    <collision name="R_leg_collision2">
+      <origin xyz="0.02 0.018599999999999998 -0.0177" rpy="0 0 0" />
+      <geometry>
+        <box size="0.059999999999999998 0.016 0.014" />
+      </geometry>
+    </collision>
+  </link>
+  <joint name="Rshoulder2leg" type="revolute">
+    <origin xyz="-0.056675000000000003 0 -0.019377999999999999" rpy="0 1 0" />
+    <parent link="R_shoulder" />
+    <child link="R_leg" />
+    <axis xyz="0 -1 0" />
+    <limit lower="-1.0471975511965976" upper="0.95993108859688125" effort="0.42999999999999999" velocity="inf" />
+    <dynamics damping="0.040000000000000001" friction="0.001" />
+  </joint>
+  <link name="R_wheel">
+    <inertial>
+      <origin xyz="-1.07781e-07 0.0052866199999999997 1.6448600000000001e-07" rpy="0 0 0" />
+      <mass value="0.13" />
+      <inertia ixx="7.1517004933173414e-06" ixy="-1.1744643351176483e-11" ixz="-6.4032487637822858e-11" iyy="1.3123066666606952e-05" iyz="1.4786023166859635e-11" izz="7.1517228400757048e-06" />
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="assets/R_wheel.stl" />
+      </geometry>
+      <material name="">
+        <color rgba="0.792156862745098 0.819607843137255 0.933333333333333 1" />
+      </material>
+    </visual>
+    <collision name="R_leg_collision_cyl">
+      <origin xyz="-8.2999999999999741e-05 0.014657099999999999 -0.00033599999999999949" rpy="-1.5707963267948966 0 0" />
+      <geometry>
+        <cylinder radius="0.025000000000000001" length="0.040000000000000001" />
+      </geometry>
+    </collision>
+    <collision name="R_leg_collision_cyl2">
+      <origin xyz="-8.2999999999999741e-05 0.0086571000000000009 -0.00033599999999999949" rpy="-1.5707963267948966 0 0" />
+      <geometry>
+        <cylinder radius="0.032000000000000001" length="0.014" />
+      </geometry>
+    </collision>
+  </link>
+  <joint name="Rleg2wheel" type="continuous">
+    <origin xyz="0.071082999999999993 -0.0096571000000000001 -0.017663999999999999" rpy="0 0 0" />
+    <parent link="R_leg" />
+    <child link="R_wheel" />
+    <axis xyz="0 -1 0" />
+    <limit effort="0.12" velocity="52.35987755982988" />
+    <dynamics damping="0.0050000000000000001" friction="0.0050000000000000001" />
+  </joint>
+  <link name="L_shoulder">
+    <inertial>
+      <origin xyz="-0.029449400000000001 -0.018454700000000001 -0.0064369300000000004" rpy="0 0 0" />
+      <mass value="0.059999999999999998" />
+      <inertia ixx="9.7349829855616252e-07" ixy="0" ixz="-4.4223189088496206e-07" iyy="2.1441387096774189e-06" iyz="0" izz="2.1157236369277083e-06" />
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="assets/L_shoulder.stl" />
+      </geometry>
+      <material name="">
+        <color rgba="0.792156862745098 0.819607843137255 0.933333333333333 1" />
+      </material>
+    </visual>
+    <collision name="L_shoulder_collision">
+      <origin xyz="-0.028899999999999999 -0.016400000000000001 -0.0080999999999999996" rpy="3.1415926535897931 0.32943516957842056 3.1415926535897931" />
+      <geometry>
+        <box size="0.071599999999999997 0.033000000000000002 0.022599999999999999" />
+      </geometry>
+    </collision>
+  </link>
+  <joint name="body2Lshoulder" type="revolute">
+    <origin xyz="0.0011058999999999999 0.070147000000000001 -0.045298999999999999" rpy="0 -1.25 0" />
+    <parent link="base_link" />
+    <child link="L_shoulder" />
+    <axis xyz="0 -1 0" />
+    <limit lower="-2.0943951023931953" upper="1.2217304763960306" effort="0.42999999999999999" velocity="inf" />
+    <dynamics damping="0.040000000000000001" friction="0.001" />
+  </joint>
+  <link name="L_leg">
+    <inertial>
+      <origin xyz="0.041705100000000002 -0.018188599999999999 -0.0185395" rpy="0 0 0" />
+      <mass value="0.05" />
+      <inertia ixx="1.9995797619875304e-06" ixy="-1.746514048019465e-07" ixz="2.3574868332508516e-08" iyy="1.6534611854472776e-05" iyz="8.5910066887894326e-10" izz="1.5668643909855486e-05" />
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="assets/L_leg.stl" />
+      </geometry>
+      <material name="">
+        <color rgba="0.792156862745098 0.819607843137255 0.933333333333333 1" />
+      </material>
+    </visual>
+    <collision name="L_leg_collision">
+      <origin xyz="-0.001 -0.018599999999999998 -0.0177" rpy="0 0 0" />
+      <geometry>
+        <box size="0.017999999999999999 0.037199999999999997 0.043999999999999997" />
+      </geometry>
+    </collision>
+    <collision name="L_leg_collision2">
+      <origin xyz="0.02 -0.018599999999999998 -0.0177" rpy="0 0 0" />
+      <geometry>
+        <box size="0.059999999999999998 0.016 0.014" />
+      </geometry>
+    </collision>
+  </link>
+  <joint name="Lshoulder2leg" type="revolute">
+    <origin xyz="-0.056675000000000003 0 -0.019377999999999999" rpy="0 1 0" />
+    <parent link="L_shoulder" />
+    <child link="L_leg" />
+    <axis xyz="0 -1 0" />
+    <limit lower="-1.0471975511965976" upper="0.95993108859688125" effort="0.42999999999999999" velocity="inf" />
+    <dynamics damping="0.040000000000000001" friction="0.001" />
+  </joint>
+  <link name="L_wheel">
+    <inertial>
+      <origin xyz="-2.2393799999999999e-05 -0.0052866299999999996 -5.46013e-06" rpy="0 0 0" />
+      <mass value="0.13" />
+      <inertia ixx="7.1517385651163193e-06" ixy="5.7810555426301304e-12" ixz="7.8021956300309638e-11" iyy="1.3123066666642782e-05" iyz="1.0450172774997151e-11" izz="7.1516631015742286e-06" />
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="assets/L_wheel.stl" />
+      </geometry>
+      <material name="">
+        <color rgba="0.792156862745098 0.819607843137255 0.933333333333333 1" />
+      </material>
+    </visual>
+    <collision name="L_leg_collision_cyl">
+      <origin xyz="-0.00010700000000000986 -0.014657099999999999 -0.00034199999999999856" rpy="-1.5707963267948966 0 0" />
+      <geometry>
+        <cylinder radius="0.025000000000000001" length="0.040000000000000001" />
+      </geometry>
+    </collision>
+    <collision name="L_leg_collision_cyl2">
+      <origin xyz="-0.00010700000000000986 -0.0086571000000000009 -0.00034199999999999856" rpy="-1.5707963267948966 0 0" />
+      <geometry>
+        <cylinder radius="0.032000000000000001" length="0.014" />
+      </geometry>
+    </collision>
+  </link>
+  <joint name="Lleg2wheel" type="continuous">
+    <origin xyz="0.071107000000000004 0.0096571000000000001 -0.017658" rpy="0 0 0" />
+    <parent link="L_leg" />
+    <child link="L_wheel" />
+    <axis xyz="0 -1 0" />
+    <limit effort="0.12" velocity="52.35987755982988" />
+    <dynamics damping="0.0050000000000000001" friction="0.0050000000000000001" />
+  </joint>
+</robot>

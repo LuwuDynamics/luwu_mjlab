@@ -1,0 +1,80 @@
+<mujoco model="Rider2 measured masses 2026-10-21; estimated CAD mass distribution">
+  <compiler angle="radian" autolimits="true" />
+  <visual>
+    <global offwidth="1280" offheight="720" />
+    <quality shadowsize="2048" />
+    <headlight ambient=".4 .4 .4" />
+  </visual>
+  <default>
+    <geom contype="1" conaffinity="2" friction=".9 .005 .0001" condim="3" solref=".008 1" solimp=".9 .95 .001" />
+    <joint damping="0.0001" armature="0.000003" />
+    <default class="visual">
+      <geom contype="0" conaffinity="0" group="2" />
+    </default>
+  </default>
+  <asset>
+    <texture name="floor" type="2d" builtin="checker" rgb1=".84 .86 .88" rgb2=".72 .75 .78" width="256" height="256" />
+    <material name="floor" texture="floor" texrepeat="12 12" reflectance=".08" />
+    <material name="shell" rgba=".16 .20 .24 1" />
+    <material name="panel" rgba=".92 .94 .95 1" />
+    <material name="tyre" rgba=".045 .05 .055 1" />
+    <material name="metal" rgba=".42 .46 .50 1" />
+    <material name="cad_shell" rgba=".58 .62 .68 1" specular=".25" shininess=".35" />
+    <mesh name="cad_base" file="meshes/base.stl" />
+    <mesh name="cad_leg12" file="meshes/leg12.stl" />
+    <mesh name="cad_leg22" file="meshes/leg22.stl" />
+    <mesh name="cad_wheel11" file="meshes/wheel11.stl" />
+    <mesh name="cad_wheel21" file="meshes/wheel21.stl" />
+  </asset>
+  <custom>
+    <numeric name="wheel_rated_speed_rad_s" data="52.35987755982988"/>
+  </custom>
+  <worldbody>
+    <light pos="0 -1 2" dir="0 .3 -1" diffuse=".8 .8 .8" />
+    <geom name="ground" type="plane" size="8 8 .1" contype="2" conaffinity="1" material="floor" />
+    <body name="base" pos="0 0 .1085">
+      <freejoint name="root" />
+      <geom name="chassis" type="box" size=".045 .036 .025" material="shell" rgba="0 0 0 0" />
+      <site name="imu" pos="0 0 -.005" size=".002" />
+      <camera name="follow" mode="trackcom" pos=".42 -.48 .26" xyaxes=".75 .66 0 -.24 .28 .93" />
+      <body name="leg12" pos="0 .0433 -.081">
+        <joint name="extension12" type="slide" axis="0 0 -1" range="-.018 .018" damping="1" armature=".0001" />
+        <body name="wheel11">
+          <joint name="wheel11" type="hinge" axis="0 1 0" damping="0.005" frictionloss="0.005" armature="0" actuatorfrclimited="true" actuatorfrcrange="-0.15 0.15"/>
+          <geom name="tyre11" type="cylinder" size=".0308 .00785" zaxis="0 1 0" material="tyre" rgba="0 0 0 0" />
+          <geom name="cad_wheel11" type="mesh" mesh="cad_wheel11" contype="0" conaffinity="0" group="2" material="tyre" />
+          <inertial mass="0.059805" pos="0 0.0012456248560186 0" fullinertia="1.8248550730517e-05 2.9145913150864e-05 1.8248550730517e-05 0 0 0" />
+        </body>
+        <geom name="cad_leg12" type="mesh" mesh="cad_leg12" contype="0" conaffinity="0" group="2" material="cad_shell" />
+        <inertial mass="0.098935853426644" pos="-0.0051223268797967 -0.0027191873358515 0.0048816351116837" fullinertia="3.403495156545e-05 6.0247705536361e-05 3.9430550449525e-05 -3.7775327656619e-06 1.026108538591e-05 2.8132855033899e-06" />
+      </body>
+      <body name="leg22" pos="0 -.0433 -.081">
+        <joint name="extension22" type="slide" axis="0 0 -1" range="-.018 .018" damping="1" armature=".0001" />
+        <body name="wheel21">
+          <joint name="wheel21" type="hinge" axis="0 1 0" damping="0.005" frictionloss="0.005" armature="0" actuatorfrclimited="true" actuatorfrcrange="-0.15 0.15"/>
+          <geom name="tyre21" type="cylinder" size=".0308 .00785" zaxis="0 1 0" material="tyre" rgba="0 0 0 0" />
+          <geom name="cad_wheel21" type="mesh" mesh="cad_wheel21" contype="0" conaffinity="0" group="2" material="tyre" />
+          <inertial mass="0.059805" pos="0 -0.0012540997013049 0" fullinertia="1.8226450846559e-05 2.9105576596098e-05 1.8226450846559e-05 0 0 0" />
+        </body>
+        <geom name="cad_leg22" type="mesh" mesh="cad_leg22" contype="0" conaffinity="0" group="2" material="cad_shell" />
+        <inertial mass="0.098935854355303" pos="-0.0051223215530821 0.0027191857913677 0.0048816346725264" fullinertia="3.4034948246585e-05 6.024770808116e-05 3.9430557332268e-05 3.7775301311743e-06 1.0261089832898e-05 -2.8132862178725e-06" />
+      </body>
+      <geom name="cad_base" type="mesh" mesh="cad_base" contype="0" conaffinity="0" group="2" material="cad_shell" />
+      <geom name="cad_screen" type="box" pos=".0469 0 -.0093" size=".0004 .0235 .0155" contype="0" conaffinity="0" group="2" rgba=".025 .06 .09 1" />
+      <body name="cm5">
+        <inertial mass="0.0628" pos="0.036492910266379 -0.0001899636623318 -0.0082497873955315" fullinertia="2.8599438352534e-05 1.358095152775e-05 1.9774222218616e-05 -3.1302020802529e-07 -2.0243730944646e-08 2.7540374260105e-08" />
+      </body>
+      <inertial mass="0.19801829221805" pos="-0.00037721797443972 -2.427570829204e-05 -0.0054687432403326" fullinertia="0.00013444321388502 8.650186922244e-05 0.00013879950167986 -6.4342942278356e-08 1.6614018288524e-05 2.1411708201527e-07" />
+    </body>
+  </worldbody>
+  <actuator>
+    <motor name="drive11" joint="wheel11" gear="1" ctrllimited="true" ctrlrange="-0.15 0.15" forcelimited="true" forcerange="-0.15 0.15"/>
+    <motor name="drive21" joint="wheel21" gear="1" ctrllimited="true" ctrlrange="-0.15 0.15" forcelimited="true" forcerange="-0.15 0.15"/>
+    <position name="leg12" joint="extension12" kp="1200" kv="5" ctrlrange="-.018 .018" forcerange="-15 15" />
+    <position name="leg22" joint="extension22" kp="1200" kv="5" ctrlrange="-.018 .018" forcerange="-15 15" />
+  </actuator>
+  <sensor>
+    <accelerometer name="accelerometer" site="imu" />
+    <gyro name="gyro" site="imu" />
+  </sensor>
+</mujoco>

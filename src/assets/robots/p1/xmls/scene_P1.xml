@@ -1,0 +1,24 @@
+<mujoco model="P1_scene">
+  <include file="P1.xml"/>
+  <option timestep="0.002" integrator="implicitfast"/>
+
+  <visual>
+    <headlight diffuse="0.6 0.6 0.6" ambient="0.3 0.3 0.3" specular="0.15 0.15 0.15"/>
+    <global azimuth="150" elevation="-25"/>
+  </visual>
+
+  <asset>
+    <texture name="groundplane" type="2d" builtin="checker" rgb1="0.2 0.3 0.4"
+             rgb2="0.1 0.2 0.3" width="300" height="300"/>
+    <material name="groundplane" texture="groundplane" texuniform="true" texrepeat="4 4"/>
+  </asset>
+
+  <worldbody>
+    <light pos="0 0 0.5" dir="0 0 -1" directional="true"/>
+    <geom name="floor" type="plane" size="0 0 0.05" material="groundplane" contype="2" conaffinity="1"/>
+  </worldbody>
+  <keyframe>
+    <key name="stand" qpos="0 0 0.0738912677396 1 0 0 0 0.42 0.42 0 0.6 0.6"
+         ctrl="0.42 0.42 0 0.6 0.6"/>
+  </keyframe>
+</mujoco>

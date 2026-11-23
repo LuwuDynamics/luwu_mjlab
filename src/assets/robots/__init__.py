@@ -27,3 +27,5 @@ from .lite3.lite3_constants import (
 from .lite3.lite3_constants import (
   get_lite3_turn_robot_cfg as get_lite3_turn_robot_cfg,
 )
+
+from .p1.p1_constants import get_p1_robot_cfg as get_p1_robot_cfg

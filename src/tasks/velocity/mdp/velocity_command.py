@@ -48,7 +48,7 @@ class UniformVelocityCommand(CommandTerm):
 
     # Set by create_gui() when the viewer is active.
     self._joystick_enabled: viser.GuiCheckboxHandle | None = None
-    self._joystick_sliders: list[viser.GuiSliderHandle] = []
+    self._joystick_sliders: list[tuple[int, viser.GuiSliderHandle]] = []
     self._joystick_get_env_idx: Callable[[], int] | None = None
 
   @property
@@ -74,7 +74,8 @@ class UniformVelocityCommand(CommandTerm):
     self.vel_command_b[env_ids, 0] = r.uniform_(*self.cfg.ranges.lin_vel_x)
     self.vel_command_b[env_ids, 1] = r.uniform_(*self.cfg.ranges.lin_vel_y)
     self.vel_command_b[env_ids, 2] = r.uniform_(*self.cfg.ranges.ang_vel_z)
-    self.vel_command_b[env_ids, :] *= (torch.norm(self.vel_command_b[env_ids, :], dim=1) > 0.1).unsqueeze(1)
+    above_deadband = torch.norm(self.vel_command_b[env_ids, :], dim=1) > self.cfg.deadband
+    self.vel_command_b[env_ids, :] *= above_deadband.unsqueeze(1)
     if self.cfg.heading_command:
       assert self.cfg.ranges.heading is not None
       self.heading_target[env_ids] = r.uniform_(*self.cfg.ranges.heading)
@@ -135,16 +136,25 @@ class UniformVelocityCommand(CommandTerm):
     ranges = self.cfg.ranges
 
     axes = [
-      ("lin_vel_x", ranges.lin_vel_x[1]),
-      ("lin_vel_y", ranges.lin_vel_y[1]),
-      ("ang_vel_z", ranges.ang_vel_z[1]),
+      ("lin_vel_x", ranges.lin_vel_x),
+      ("lin_vel_y", ranges.lin_vel_y),
+      ("ang_vel_z", ranges.ang_vel_z),
     ]
     sliders: list = []
 
     with server.gui.add_folder(name.capitalize()):
       enabled = server.gui.add_checkbox("Enable", initial_value=False)
 
-      for label, max_val in axes:
+      for i, (label, (min_val, max_val)) in enumerate(axes):
+        if self.cfg.lock_joystick_ranges:
+          if min_val != max_val:
+            slider = server.gui.add_slider(
+              label, min=min_val, max=max_val, step=0.01,
+              initial_value=min(max(0.0, min_val), max_val),
+            )
+            sliders.append((i, slider))
+          continue
+
         # Allow 0 (e.g. play configs that lock yaw): viser requires
         # min <= initial_value <= max, so Max slider min must be 0.0.
         max_input = server.gui.add_slider(
@@ -167,14 +177,14 @@ class UniformVelocityCommand(CommandTerm):
           _s.min = -_m.value
           _s.max = _m.value
 
-        sliders.append(slider)
+        sliders.append((i, slider))
 
       zero_btn = server.gui.add_button("Zero", icon=Icon.SQUARE_X)
 
       @zero_btn.on_click
       def _(_) -> None:
-        for s in sliders:
-          s.value = 0.0
+        for _, s in sliders:
+          s.value = min(max(0.0, s.min), s.max)
 
     # Store GUI state for compute() override.
     self._joystick_enabled = enabled
@@ -188,7 +198,7 @@ class UniformVelocityCommand(CommandTerm):
       idx = self._joystick_get_env_idx()
       if env_ids is not None and not (env_ids == idx).any():
         return
-      for i, s in enumerate(self._joystick_sliders):
+      for i, s in self._joystick_sliders:
         self.vel_command_b[idx, i] = s.value
 
   # Visualization.
@@ -271,6 +281,8 @@ class UniformVelocityCommandCfg(CommandTermCfg):
   rel_standing_envs: float = 0.0
   rel_heading_envs: float = 1.0
   init_velocity_prob: float = 0.0
+  deadband: float = 0.1
+  lock_joystick_ranges: bool = False
 
   @dataclass
   class Ranges:
