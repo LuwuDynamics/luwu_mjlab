@@ -2,12 +2,18 @@
 
 import math
 
-from src.assets.robots import get_mini2sw_turn_robot_cfg
+from src.assets.robots.mini2sw.mini2sw_constants import (
+  MINI2SW_POSITION_JOINTS,
+  MINI2SW_WHEEL_JOINTS,
+  MINI2SW_WHEEL_TORQUE_LIMIT,
+  get_mini2sw_turn_robot_cfg,
+)
 from src.tasks.velocity.mdp.actions import HeldJointPositionActionCfg
 from src.tasks.velocity.latency import apply_joint_feedback_delay, with_delayed_articulation
 from src.tasks.velocity.velocity_env_cfg import make_velocity_env_cfg
 
 from mjlab.envs import ManagerBasedRlEnvCfg
+from mjlab.envs.mdp.actions import JointEffortActionCfg
 from mjlab.managers.reward_manager import RewardTermCfg
 from mjlab.managers.scene_entity_config import SceneEntityCfg
 from mjlab.sensor import ContactMatch, ContactSensorCfg
@@ -25,7 +31,9 @@ _CRITIC_ZERO_FOOT_OBS = {
 }
 
 
-def mini2sw_flat_turn_env_cfg(play: bool = False) -> ManagerBasedRlEnvCfg:
+def mini2sw_flat_turn_env_cfg(
+  play: bool = False, *, with_lidar: bool = False
+) -> ManagerBasedRlEnvCfg:
   """Create Mini2SW flat terrain recovery configuration."""
   cfg = make_velocity_env_cfg()
   cfg.episode_length_s = 8.0
@@ -37,7 +45,7 @@ def mini2sw_flat_turn_env_cfg(play: bool = False) -> ManagerBasedRlEnvCfg:
   cfg.sim.nconmax = 64
 
   cfg.scene.entities = {
-    "robot": with_delayed_articulation(get_mini2sw_turn_robot_cfg(), play=play),
+    "robot": with_delayed_articulation(get_mini2sw_turn_robot_cfg(with_lidar=with_lidar), play=play),
   }
 
   assert cfg.scene.terrain is not None
@@ -74,6 +82,11 @@ def mini2sw_flat_turn_env_cfg(play: bool = False) -> ManagerBasedRlEnvCfg:
   del cfg.observations["actor"].terms["height_scan"]
   del cfg.observations["critic"].terms["height_scan"]
   cfg.observations["actor"].terms["phase"].params["period"] = 0.4
+  servo_joints = SceneEntityCfg("robot", joint_names=MINI2SW_POSITION_JOINTS)
+  for group in ("actor", "critic"):
+    cfg.observations[group].terms["joint_pos"].params["asset_cfg"] = servo_joints
+  for reward in ("joint_acc_l2", "joint_pos_limits"):
+    cfg.rewards[reward].params["asset_cfg"] = servo_joints
   apply_joint_feedback_delay(cfg, play=play)
   for name, size in _CRITIC_ZERO_FOOT_OBS.items():
     cfg.observations["critic"].terms[name].func = src_mdp.constant_zeros
@@ -81,10 +94,15 @@ def mini2sw_flat_turn_env_cfg(play: bool = False) -> ManagerBasedRlEnvCfg:
 
   cfg.actions["joint_pos"] = HeldJointPositionActionCfg(
     entity_name="robot",
-    actuator_names=(".*",),
+    actuator_names=MINI2SW_POSITION_JOINTS,
     scale=0.25,
     use_default_offset=True,
     hold_duration_s=1.0,
+  )
+  cfg.actions["wheel_torque"] = JointEffortActionCfg(
+    entity_name="robot",
+    actuator_names=MINI2SW_WHEEL_JOINTS,
+    scale=MINI2SW_WHEEL_TORQUE_LIMIT,
   )
 
   cfg.viewer.body_name = "base"
@@ -105,7 +123,7 @@ def mini2sw_flat_turn_env_cfg(play: bool = False) -> ManagerBasedRlEnvCfg:
   cfg.events["reset_robot_joints"].params["position_range"] = (-0.3, 0.3)
   cfg.events["reset_robot_joints"].params["velocity_range"] = (-0.05, 0.05)
   cfg.events["reset_robot_joints"].params["asset_cfg"] = SceneEntityCfg(
-    "robot", joint_names=(".*",)
+    "robot", joint_names=MINI2SW_POSITION_JOINTS
   )
   cfg.events["foot_friction"].params["asset_cfg"].geom_names = wheel_geom_names
   cfg.events["foot_friction"].params["ranges"] = (0.2, 3.0)
@@ -138,10 +156,7 @@ def mini2sw_flat_turn_env_cfg(play: bool = False) -> ManagerBasedRlEnvCfg:
   cfg.rewards["pose"].params["gravity_z_threshold"] = -0.75
   cfg.rewards["pose"].params["asset_cfg"] = SceneEntityCfg(
     "robot",
-    joint_names=(
-      r"^(fl|fr|bl|br)_(hip|thigh|calf)_joint$",
-      r"^arm_(yaw|thigh|calf)_joint$",
-    ),
+    joint_names=MINI2SW_POSITION_JOINTS,
   )
   cfg.rewards["pose"].params["std_standing"] = {
     r"^(fl|fr|bl|br)_hip_joint$": 0.08,
@@ -171,6 +186,7 @@ def mini2sw_flat_turn_env_cfg(play: bool = False) -> ManagerBasedRlEnvCfg:
   cfg.rewards["joint_vel_l2"] = RewardTermCfg(
     func=mdp.joint_vel_l2,
     weight=-5e-3,
+    params={"asset_cfg": servo_joints},
   )
 
   cfg.rewards["body_orientation_l2"].weight = -0.1

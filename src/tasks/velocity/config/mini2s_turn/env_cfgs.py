@@ -25,7 +25,9 @@ _CRITIC_ZERO_FOOT_OBS = {
 }
 
 
-def mini2s_flat_turn_env_cfg(play: bool = False) -> ManagerBasedRlEnvCfg:
+def mini2s_flat_turn_env_cfg(
+  play: bool = False, *, with_lidar: bool = False
+) -> ManagerBasedRlEnvCfg:
   """Create Mini2S flat terrain recovery configuration."""
   cfg = make_velocity_env_cfg()
   cfg.episode_length_s = 8.0
@@ -37,7 +39,7 @@ def mini2s_flat_turn_env_cfg(play: bool = False) -> ManagerBasedRlEnvCfg:
   cfg.sim.nconmax = 64
 
   cfg.scene.entities = {
-    "robot": with_delayed_articulation(get_mini2s_turn_robot_cfg(), play=play),
+    "robot": with_delayed_articulation(get_mini2s_turn_robot_cfg(with_lidar=with_lidar), play=play),
   }
 
   assert cfg.scene.terrain is not None

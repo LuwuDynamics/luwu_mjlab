@@ -15,7 +15,9 @@ from mjlab.tasks.velocity import mdp
 from src.tasks.velocity.mdp import UniformVelocityCommandCfg
 
 
-def _mini2s_walk_base_env_cfg(play: bool = False) -> ManagerBasedRlEnvCfg:
+def _mini2s_walk_base_env_cfg(
+  play: bool = False, *, with_lidar: bool = False
+) -> ManagerBasedRlEnvCfg:
   """Create Mini2S base walking velocity configuration with calf foot contact."""
   cfg = make_velocity_env_cfg()
 
@@ -25,7 +27,7 @@ def _mini2s_walk_base_env_cfg(play: bool = False) -> ManagerBasedRlEnvCfg:
   # cfg.sim.contact_sensor_maxmatch = 128
 
   cfg.scene.entities = {
-    "robot": with_delayed_articulation(get_mini2s_walk_robot_cfg(), play=play),
+    "robot": with_delayed_articulation(get_mini2s_walk_robot_cfg(with_lidar=with_lidar), play=play),
   }
 
   foot_names = ("fl", "fr", "bl", "br")
@@ -161,9 +163,11 @@ def _mini2s_walk_base_env_cfg(play: bool = False) -> ManagerBasedRlEnvCfg:
   return cfg
 
 
-def mini2s_flat_walk_env_cfg(play: bool = False) -> ManagerBasedRlEnvCfg:
+def mini2s_flat_walk_env_cfg(
+  play: bool = False, *, with_lidar: bool = False
+) -> ManagerBasedRlEnvCfg:
   """Create Mini2S flat terrain walking velocity configuration."""
-  cfg = _mini2s_walk_base_env_cfg(play=play)
+  cfg = _mini2s_walk_base_env_cfg(play=play, with_lidar=with_lidar)
 
   cfg.sim.njmax = 300
   cfg.sim.mujoco.ccd_iterations = 50

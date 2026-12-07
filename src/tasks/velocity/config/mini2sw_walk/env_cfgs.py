@@ -1,21 +1,29 @@
 """Mini2SW walking velocity environment configurations."""
 
-from src.assets.robots import get_mini2sw_walk_robot_cfg
+from src.assets.robots.mini2sw.mini2sw_constants import (
+  MINI2SW_POSITION_JOINTS,
+  MINI2SW_WHEEL_JOINTS,
+  MINI2SW_WHEEL_TORQUE_LIMIT,
+  get_mini2sw_walk_robot_cfg,
+)
 from src.tasks.velocity.latency import apply_joint_feedback_delay, with_delayed_articulation
 from src.tasks.velocity.velocity_env_cfg import make_velocity_env_cfg
 
 from mjlab.envs import ManagerBasedRlEnvCfg
 from mjlab.envs import mdp as envs_mdp
-from mjlab.envs.mdp.actions import JointPositionActionCfg
+from mjlab.envs.mdp.actions import JointEffortActionCfg, JointPositionActionCfg
 from mjlab.managers import TerminationTermCfg
 from mjlab.managers.event_manager import EventTermCfg
 from mjlab.managers.reward_manager import RewardTermCfg
+from mjlab.managers.scene_entity_config import SceneEntityCfg
 from mjlab.sensor import ContactMatch, ContactSensorCfg
 from mjlab.tasks.velocity import mdp
 from src.tasks.velocity.mdp import UniformVelocityCommandCfg
 
 
-def _mini2sw_walk_base_env_cfg(play: bool = False) -> ManagerBasedRlEnvCfg:
+def _mini2sw_walk_base_env_cfg(
+  play: bool = False, *, with_lidar: bool = False
+) -> ManagerBasedRlEnvCfg:
   """Create Mini2SW base walking velocity configuration with wheel foot contact."""
   cfg = make_velocity_env_cfg()
 
@@ -23,7 +31,7 @@ def _mini2sw_walk_base_env_cfg(play: bool = False) -> ManagerBasedRlEnvCfg:
   cfg.decimation = 5
 
   cfg.scene.entities = {
-    "robot": with_delayed_articulation(get_mini2sw_walk_robot_cfg(), play=play),
+    "robot": with_delayed_articulation(get_mini2sw_walk_robot_cfg(with_lidar=with_lidar), play=play),
   }
 
   foot_names = ("fl", "fr", "bl", "br")
@@ -63,6 +71,12 @@ def _mini2sw_walk_base_env_cfg(play: bool = False) -> ManagerBasedRlEnvCfg:
   joint_pos_action = cfg.actions["joint_pos"]
   assert isinstance(joint_pos_action, JointPositionActionCfg)
   joint_pos_action.scale = 0.25
+  joint_pos_action.actuator_names = MINI2SW_POSITION_JOINTS
+  cfg.actions["wheel_torque"] = JointEffortActionCfg(
+    entity_name="robot",
+    actuator_names=MINI2SW_WHEEL_JOINTS,
+    scale=MINI2SW_WHEEL_TORQUE_LIMIT,
+  )
 
   cfg.viewer.body_name = "base"
   cfg.viewer.distance = 1.5
@@ -70,6 +84,14 @@ def _mini2sw_walk_base_env_cfg(play: bool = False) -> ManagerBasedRlEnvCfg:
 
   cfg.observations["critic"].terms["foot_height"].params["asset_cfg"].site_names = site_names
   cfg.observations["actor"].terms["phase"].params["period"] = 0.4
+  servo_joints = SceneEntityCfg("robot", joint_names=MINI2SW_POSITION_JOINTS)
+  for group in ("actor", "critic"):
+    cfg.observations[group].terms["joint_pos"].params["asset_cfg"] = servo_joints
+  for reward in ("joint_acc_l2", "joint_pos_limits"):
+    cfg.rewards[reward].params["asset_cfg"] = servo_joints
+  for reward in ("pose", "stand_still"):
+    cfg.rewards[reward].params["asset_cfg"] = servo_joints
+  cfg.events["reset_robot_joints"].params["asset_cfg"] = servo_joints
   apply_joint_feedback_delay(cfg, play=play)
 
   cfg.events["foot_friction"].params["asset_cfg"].geom_names = wheel_geom_names
@@ -159,9 +181,11 @@ def _mini2sw_walk_base_env_cfg(play: bool = False) -> ManagerBasedRlEnvCfg:
   return cfg
 
 
-def mini2sw_flat_walk_env_cfg(play: bool = False) -> ManagerBasedRlEnvCfg:
+def mini2sw_flat_walk_env_cfg(
+  play: bool = False, *, with_lidar: bool = False
+) -> ManagerBasedRlEnvCfg:
   """Create Mini2SW flat terrain walking velocity configuration."""
-  cfg = _mini2sw_walk_base_env_cfg(play=play)
+  cfg = _mini2sw_walk_base_env_cfg(play=play, with_lidar=with_lidar)
 
   cfg.sim.njmax = 300
   cfg.sim.mujoco.ccd_iterations = 50

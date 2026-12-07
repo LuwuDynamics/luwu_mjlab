@@ -1,5 +1,6 @@
 """Unitree Mini2S constants."""
 
+from functools import partial
 from pathlib import Path
 
 import mujoco
@@ -16,7 +17,9 @@ from mjlab.utils.spec_config import CollisionCfg
 MINI2S_XML: Path = (
   SRC_PATH / "assets" / "robots" / "mini2s" / "xmls" / "mini2s.xml"
 )
+MINI2S_WITH_LIDAR_XML = MINI2S_XML.with_name("mini2s_with_lidar.xml")
 assert MINI2S_XML.exists()
+assert MINI2S_WITH_LIDAR_XML.exists()
 
 
 def get_assets(meshdir: str) -> dict[str, bytes]:
@@ -30,8 +33,9 @@ def get_assets(meshdir: str) -> dict[str, bytes]:
   return assets
 
 
-def get_spec() -> mujoco.MjSpec:
-  spec = mujoco.MjSpec.from_file(str(MINI2S_XML))
+def get_spec(*, with_lidar: bool = False) -> mujoco.MjSpec:
+  xml_path = MINI2S_WITH_LIDAR_XML if with_lidar else MINI2S_XML
+  spec = mujoco.MjSpec.from_file(str(xml_path))
   spec.assets = get_assets(spec.meshdir)
   return spec
 
@@ -101,32 +105,32 @@ MINI2S_ARTICULATION = EntityArticulationInfoCfg(
 )
 
 
-def get_MINI2S_robot_cfg() -> EntityCfg:
+def get_MINI2S_robot_cfg(*, with_lidar: bool = False) -> EntityCfg:
   return EntityCfg(
     init_state=INIT_STATE,
     collisions=(),
-    spec_fn=get_spec,
+    spec_fn=partial(get_spec, with_lidar=with_lidar),
     articulation=MINI2S_ARTICULATION,
   )
 
 
-def get_mini2s_robot_cfg() -> EntityCfg:
-  return get_MINI2S_robot_cfg()
+def get_mini2s_robot_cfg(*, with_lidar: bool = False) -> EntityCfg:
+  return get_MINI2S_robot_cfg(with_lidar=with_lidar)
 
 
-def get_mini2s_walk_robot_cfg() -> EntityCfg:
+def get_mini2s_walk_robot_cfg(*, with_lidar: bool = False) -> EntityCfg:
   return EntityCfg(
     init_state=INIT_STATE,
     collisions=(MINI2S_WALK_COLLISION,),
-    spec_fn=get_spec,
+    spec_fn=partial(get_spec, with_lidar=with_lidar),
     articulation=MINI2S_ARTICULATION,
   )
 
 
-def get_mini2s_turn_robot_cfg() -> EntityCfg:
+def get_mini2s_turn_robot_cfg(*, with_lidar: bool = False) -> EntityCfg:
   return EntityCfg(
     init_state=INIT_STATE,
     collisions=(MINI2S_TURN_COLLISION,),
-    spec_fn=get_spec,
+    spec_fn=partial(get_spec, with_lidar=with_lidar),
     articulation=MINI2S_ARTICULATION,
   )

@@ -4,7 +4,7 @@
     <compiler strippath="false" fusestatic="false" discardvisual="false" />
   </mujoco>
   <joint name="fl_hip_joint" type="revolute">
-    <limit lower="-0.6" upper="0.6" effort="0.43" velocity="10.00000" />
+    <limit lower="-0.6" upper="0.6" effort="0.45" velocity="10.00000" />
     <parent link="body_fixed" />
     <child link="left_front_shoulder_X" />
     <axis xyz="1.00000 -0.00000 -0.00000" />
@@ -12,7 +12,7 @@
     <dynamics damping="0.04" friction="0.001" />
   </joint>
   <joint name="fl_thigh_joint" type="revolute">
-    <limit lower="-1.22" upper="1.91" effort="0.43" velocity="10.00000" />
+    <limit lower="-1.22" upper="1.91" effort="0.45" velocity="10.00000" />
     <parent link="left_front_shoulder_X" />
     <child link="left_front_thigh_Y" />
     <axis xyz="-0.00000 -1.00000 -0.00000" />
@@ -20,7 +20,7 @@
     <dynamics damping="0.04" friction="0.001" />
   </joint>
   <joint name="fl_calf_joint" type="revolute">
-    <limit lower="-1.134" upper="1.047" effort="0.43" velocity="10.00000" />
+    <limit lower="-1.134" upper="1.047" effort="0.45" velocity="10.00000" />
     <parent link="left_front_thigh_Y" />
     <child link="left_front_calf" />
     <axis xyz="-0.00000 -1.00000 -0.00000" />
@@ -28,7 +28,7 @@
     <dynamics damping="0.04" friction="0.001" />
   </joint>
   <joint name="fr_hip_joint" type="revolute">
-    <limit lower="-0.6" upper="0.6" effort="0.43" velocity="10.00000" />
+    <limit lower="-0.6" upper="0.6" effort="0.45" velocity="10.00000" />
     <parent link="body_fixed" />
     <child link="right_front_shoulder_X" />
     <axis xyz="-1.00000 -0.00000 -0.00000" />
@@ -36,7 +36,7 @@
     <dynamics damping="0.04" friction="0.001" />
   </joint>
   <joint name="fr_thigh_joint" type="revolute">
-    <limit lower="-1.22" upper="1.91" effort="0.43" velocity="10.00000" />
+    <limit lower="-1.22" upper="1.91" effort="0.45" velocity="10.00000" />
     <parent link="right_front_shoulder_X" />
     <child link="right_front_thigh_Y" />
     <axis xyz="-0.00000 -1.00000 -0.00000" />
@@ -44,7 +44,7 @@
     <dynamics damping="0.04" friction="0.001" />
   </joint>
   <joint name="fr_calf_joint" type="revolute">
-    <limit lower="-1.134" upper="1.047" effort="0.43" velocity="10.00000" />
+    <limit lower="-1.134" upper="1.047" effort="0.45" velocity="10.00000" />
     <parent link="right_front_thigh_Y" />
     <child link="right_front_calf" />
     <axis xyz="-0.00000 -1.00000 -0.00000" />
@@ -52,7 +52,7 @@
     <dynamics damping="0.04" friction="0.001" />
   </joint>
   <joint name="br_hip_joint" type="revolute">
-    <limit lower="-0.6" upper="0.6" effort="0.43" velocity="10.00000" />
+    <limit lower="-0.6" upper="0.6" effort="0.45" velocity="10.00000" />
     <parent link="body_fixed" />
     <child link="right_hind_shoulder_X" />
     <axis xyz="-1.00000 -0.00000 -0.00000" />
@@ -60,7 +60,7 @@
     <dynamics damping="0.04" friction="0.001" />
   </joint>
   <joint name="br_thigh_joint" type="revolute">
-    <limit lower="-1.22" upper="1.91" effort="0.43" velocity="10.00000" />
+    <limit lower="-1.22" upper="1.91" effort="0.45" velocity="10.00000" />
     <parent link="right_hind_shoulder_X" />
     <child link="right_hind_thigh_Y" />
     <axis xyz="-0.00000 -1.00000 -0.00000" />
@@ -68,7 +68,7 @@
     <dynamics damping="0.04" friction="0.001" />
   </joint>
   <joint name="br_calf_joint" type="revolute">
-    <limit lower="-1.134" upper="1.047" effort="0.43" velocity="10.00000" />
+    <limit lower="-1.134" upper="1.047" effort="0.45" velocity="10.00000" />
     <parent link="right_hind_thigh_Y" />
     <child link="right_hind_calf" />
     <axis xyz="-0.00000 -1.00000 -0.00000" />
@@ -76,7 +76,7 @@
     <dynamics damping="0.04" friction="0.001" />
   </joint>
   <joint name="bl_hip_joint" type="revolute">
-    <limit lower="-0.6" upper="0.6" effort="0.43" velocity="10.00000" />
+    <limit lower="-0.6" upper="0.6" effort="0.45" velocity="10.00000" />
     <parent link="body_fixed" />
     <child link="left_hind_shoulder_X" />
     <axis xyz="1.00000 -0.00000 -0.00000" />
@@ -84,7 +84,7 @@
     <dynamics damping="0.04" friction="0.001" />
   </joint>
   <joint name="bl_thigh_joint" type="revolute">
-    <limit lower="-1.22" upper="1.91" effort="0.43" velocity="10.00000" />
+    <limit lower="-1.22" upper="1.91" effort="0.45" velocity="10.00000" />
     <parent link="left_hind_shoulder_X" />
     <child link="left_hind_thigh_Y" />
     <axis xyz="-0.00000 -1.00000 -0.00000" />
@@ -92,7 +92,7 @@
     <dynamics damping="0.04" friction="0.001" />
   </joint>
   <joint name="bl_calf_joint" type="revolute">
-    <limit lower="-1.134" upper="1.047" effort="0.43" velocity="10.00000" />
+    <limit lower="-1.134" upper="1.047" effort="0.45" velocity="10.00000" />
     <parent link="left_hind_thigh_Y" />
     <child link="left_hind_calf" />
     <axis xyz="-0.00000 -1.00000 -0.00000" />
@@ -100,7 +100,7 @@
     <dynamics damping="0.04" friction="0.001" />
   </joint>
   <joint name="arm_yaw_joint" type="revolute">
-    <limit lower="-3.14000" upper="3.14000" effort="0.43" velocity="10.00000" />
+    <limit lower="-3.14000" upper="3.14000" effort="0.45" velocity="10.00000" />
     <parent link="body_fixed" />
     <child link="claw_base_Z" />
     <axis xyz="0.00000 0.00000 1.00000" />
@@ -108,7 +108,7 @@
     <dynamics damping="0.04" friction="0.001" />
   </joint>
   <joint name="arm_thigh_joint" type="revolute">
-    <limit lower="-1.632" upper="1.3" effort="0.43" velocity="10.00000" />
+    <limit lower="-1.632" upper="1.3" effort="0.45" velocity="10.00000" />
     <parent link="claw_base_Z" />
     <child link="claw_mainarm_Y" />
     <axis xyz="0.00000 -1.00000 0.00000" />
@@ -116,7 +116,7 @@
     <dynamics damping="0.04" friction="0.001" />
   </joint>
   <joint name="arm_calf_joint" type="revolute">
-    <limit lower="-0.95" upper="1.57" effort="0.43" velocity="10.00000" />
+    <limit lower="-0.95" upper="1.57" effort="0.45" velocity="10.00000" />
     <parent link="claw_mainarm_Y" />
     <child link="claw_forearm_Y" />
     <axis xyz="0.00000 -1.00000 0.00000" />
@@ -134,10 +134,11 @@
     <origin xyz="-0.0957 -0.03531 0.01837" rpy="0 0 0" />
   </joint>
   <link name="body_fixed">
+    <!-- Includes a 60 g Raspberry Pi at (-0.070, 0, -0.015) m in the torso frame. -->
     <inertial>
-      <origin xyz="0.033729 9.9e-05 -0.015405" rpy="0 0 0" />
-      <mass value="0.28377" />
-      <inertia ixx="0.0001208096633" ixy="2.599996629e-07" ixz="-2.870910424e-06" iyy="0.001147440317" iyz="1.500046467e-07" izz="0.00120568202" />
+      <origin xyz="0.01613931685 8.221222964e-05 -0.01533632276" rpy="0 0 0" />
+      <mass value="0.353829" />
+      <inertia ixx="0.0001251007516" ixy="-2.424514835e-07" ixz="-8.794922585e-07" iyy="0.001724231347" iyz="1.573197269e-07" izz="0.001784529901" />
     </inertial>
     <visual name="base_visual">
       <origin xyz="-0.03051 0 -0.03361" rpy="0 0 0" />
@@ -180,8 +181,8 @@
   <link name="left_hind_thigh_Y">
     <inertial>
       <origin xyz="0.00173 0.0186 -0.029682" rpy="0 0 0" />
-      <mass value="0.062343" />
-      <inertia ixx="4.672004477e-05" ixy="-1.000003486e-07" ixz="1.100060521e-07" iyy="4.153002593e-05" iyz="0" izz="9.970999296e-06" />
+      <mass value="0.068362" />
+      <inertia ixx="5.123070273e-05" ixy="-1.096550347e-07" ixz="1.206267541e-07" iyy="4.553960561e-05" iyz="0" izz="1.093366463e-05" />
     </inertial>
     <visual name="bl_thigh_visual">
       <origin xyz="0.01154 0.01895 -0.02997" rpy="1.570800327 8.000045071e-12 -1.570800327" />
@@ -202,8 +203,8 @@
   <link name="left_hind_calf">
     <inertial>
       <origin xyz="-0.034729 0.018555 -0.013665" rpy="0 0 0" />
-      <mass value="0.02225" />
-      <inertia ixx="1.398998961e-05" ixy="0" ixz="-1.089999092e-06" iyy="1.366e-05" iyz="0" izz="1.500000386e-06" />
+      <mass value="0.024398" />
+      <inertia ixx="1.534057378e-05" ixy="0" ixz="-1.19522687e-06" iyy="1.497872719e-05" iyz="0" izz="1.644809412e-06" />
     </inertial>
     <visual name="bl_calf_visual">
       <origin xyz="-0.0715 0.01858 -0.02255" rpy="1.570800569 0 0" />
@@ -220,8 +221,15 @@
         <mesh filename="../meshes/stl/cut_extrude_8_003.stl" />
       </geometry>
     </collision>
+  </link>
+  <link name="bl_wheel">
+    <inertial>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <mass value="0.06" />
+      <inertia ixx="0.00000758" ixy="0" ixz="0" iyy="0.00001452" iyz="0" izz="0.00000758" />
+    </inertial>
     <visual name="bl_wheel_visual">
-      <origin xyz="-0.072 0.01 -0.022" rpy="1.570796327 0 0" />
+      <origin xyz="0 0 0" rpy="1.570796327 0 0" />
       <geometry>
         <cylinder radius="0.022" length="0.008" />
       </geometry>
@@ -230,17 +238,25 @@
       </material>
     </visual>
     <collision name="bl_wheel_collision">
-      <origin xyz="-0.072 0.01 -0.022" rpy="1.570796327 0 0" />
+      <origin xyz="0 0 0" rpy="1.570796327 0 0" />
       <geometry>
         <cylinder radius="0.022" length="0.008" />
       </geometry>
     </collision>
   </link>
+  <joint name="bl_wheel_joint" type="continuous">
+    <parent link="left_hind_calf" />
+    <child link="bl_wheel" />
+    <origin xyz="-0.072 0.01 -0.022" rpy="0 0 0" />
+    <axis xyz="0 -1 0" />
+    <limit effort="0.105" velocity="52.35987755982988" />
+    <dynamics damping="0.005" friction="0.005" />
+  </joint>
   <link name="right_front_shoulder_X">
     <inertial>
       <origin xyz="0.018547 0.021288 0.007239" rpy="0 0 0" />
-      <mass value="0.0196" />
-      <inertia ixx="5.889996332e-06" ixy="5.700006902e-07" ixz="-2.599985012e-07" iyy="3.789997555e-06" iyz="1.159998744e-06" izz="6.889996113e-06" />
+      <mass value="0.021492" />
+      <inertia ixx="6.458561284e-06" ixy="6.250232058e-07" ixz="-2.850963157e-07" iyy="4.155848339e-06" iyz="1.271974133e-06" izz="7.555091656e-06" />
     </inertial>
     <visual name="fr_hip_visual">
       <origin xyz="0.01853 0.01416 0" rpy="1.570800569 0 0" />
@@ -261,8 +277,8 @@
   <link name="right_front_thigh_Y">
     <inertial>
       <origin xyz="0.001806 -0.018484 -0.029623" rpy="0 0 0" />
-      <mass value="0.062343" />
-      <inertia ixx="4.672004477e-05" ixy="1.000003486e-07" ixz="1.100060521e-07" iyy="4.153002593e-05" iyz="0" izz="9.970999296e-06" />
+      <mass value="0.068362" />
+      <inertia ixx="5.123070273e-05" ixy="1.096550347e-07" ixz="1.206267541e-07" iyy="4.553960561e-05" iyz="0" izz="1.093366463e-05" />
     </inertial>
     <visual name="fr_thigh_visual">
       <origin xyz="0.01154 -0.01815 -0.02995" rpy="1.570800327 -8.000045071e-12 1.570800327" />
@@ -283,8 +299,8 @@
   <link name="right_front_calf">
     <inertial>
       <origin xyz="-0.034808 -0.018555 -0.013827" rpy="0 0 0" />
-      <mass value="0.02225" />
-      <inertia ixx="1.398998961e-05" ixy="0" ixz="-1.089999092e-06" iyy="1.366e-05" iyz="0" izz="1.500000386e-06" />
+      <mass value="0.024398" />
+      <inertia ixx="1.534057378e-05" ixy="0" ixz="-1.19522687e-06" iyy="1.497872719e-05" iyz="0" izz="1.644809412e-06" />
     </inertial>
     <visual name="fr_calf_visual">
       <origin xyz="-0.07151 -0.01858 -0.02256" rpy="1.570800569 0 0" />
@@ -301,8 +317,15 @@
         <mesh filename="../meshes/stl/cut_extrude_8_001.stl" />
       </geometry>
     </collision>
+  </link>
+  <link name="fr_wheel">
+    <inertial>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <mass value="0.06" />
+      <inertia ixx="0.00000758" ixy="0" ixz="0" iyy="0.00001452" iyz="0" izz="0.00000758" />
+    </inertial>
     <visual name="fr_wheel_visual">
-      <origin xyz="-0.072 -0.01 -0.022" rpy="1.570796327 0 0" />
+      <origin xyz="0 0 0" rpy="1.570796327 0 0" />
       <geometry>
         <cylinder radius="0.022" length="0.008" />
       </geometry>
@@ -311,17 +334,25 @@
       </material>
     </visual>
     <collision name="fr_wheel_collision">
-      <origin xyz="-0.072 -0.01 -0.022" rpy="1.570796327 0 0" />
+      <origin xyz="0 0 0" rpy="1.570796327 0 0" />
       <geometry>
         <cylinder radius="0.022" length="0.008" />
       </geometry>
     </collision>
   </link>
+  <joint name="fr_wheel_joint" type="continuous">
+    <parent link="right_front_calf" />
+    <child link="fr_wheel" />
+    <origin xyz="-0.072 -0.01 -0.022" rpy="0 0 0" />
+    <axis xyz="0 -1 0" />
+    <limit effort="0.105" velocity="52.35987755982988" />
+    <dynamics damping="0.005" friction="0.005" />
+  </joint>
   <link name="right_hind_shoulder_X">
     <inertial>
       <origin xyz="0.018547 0.021288 0.007239" rpy="0 0 0" />
-      <mass value="0.0196" />
-      <inertia ixx="5.889996332e-06" ixy="5.700006902e-07" ixz="-2.599985012e-07" iyy="3.789997555e-06" iyz="1.159998744e-06" izz="6.889996113e-06" />
+      <mass value="0.021492" />
+      <inertia ixx="6.458561284e-06" ixy="6.250232058e-07" ixz="-2.850963157e-07" iyy="4.155848339e-06" iyz="1.271974133e-06" izz="7.555091656e-06" />
     </inertial>
     <visual name="br_hip_visual">
       <origin xyz="0.01853 0.01416 0" rpy="1.570800569 0 0" />
@@ -342,8 +373,8 @@
   <link name="right_hind_thigh_Y">
     <inertial>
       <origin xyz="0.001733 -0.018484 -0.02957" rpy="0 0 0" />
-      <mass value="0.062343" />
-      <inertia ixx="4.672004477e-05" ixy="1.000003486e-07" ixz="1.100060521e-07" iyy="4.153002593e-05" iyz="0" izz="9.970999296e-06" />
+      <mass value="0.068362" />
+      <inertia ixx="5.123070273e-05" ixy="1.096550347e-07" ixz="1.206267541e-07" iyy="4.553960561e-05" iyz="0" izz="1.093366463e-05" />
     </inertial>
     <visual name="br_thigh_visual">
       <origin xyz="0.01154 -0.01815 -0.02995" rpy="1.570800327 -8.000045071e-12 1.570800327" />
@@ -364,8 +395,8 @@
   <link name="right_hind_calf">
     <inertial>
       <origin xyz="-0.034809 -0.018545 -0.014121" rpy="0 0 0" />
-      <mass value="0.02225" />
-      <inertia ixx="1.398998961e-05" ixy="0" ixz="-1.089999092e-06" iyy="1.366e-05" iyz="0" izz="1.500000386e-06" />
+      <mass value="0.024398" />
+      <inertia ixx="1.534057378e-05" ixy="0" ixz="-1.19522687e-06" iyy="1.497872719e-05" iyz="0" izz="1.644809412e-06" />
     </inertial>
     <visual name="br_calf_visual">
       <origin xyz="-0.0715 -0.01857 -0.0232" rpy="1.570800569 0 0" />
@@ -382,8 +413,15 @@
         <mesh filename="../meshes/stl/cut_extrude_8_004.stl" />
       </geometry>
     </collision>
+  </link>
+  <link name="br_wheel">
+    <inertial>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <mass value="0.06" />
+      <inertia ixx="0.00000758" ixy="0" ixz="0" iyy="0.00001452" iyz="0" izz="0.00000758" />
+    </inertial>
     <visual name="br_wheel_visual">
-      <origin xyz="-0.072 -0.01 -0.022" rpy="1.570796327 0 0" />
+      <origin xyz="0 0 0" rpy="1.570796327 0 0" />
       <geometry>
         <cylinder radius="0.022" length="0.008" />
       </geometry>
@@ -392,17 +430,25 @@
       </material>
     </visual>
     <collision name="br_wheel_collision">
-      <origin xyz="-0.072 -0.01 -0.022" rpy="1.570796327 0 0" />
+      <origin xyz="0 0 0" rpy="1.570796327 0 0" />
       <geometry>
         <cylinder radius="0.022" length="0.008" />
       </geometry>
     </collision>
   </link>
+  <joint name="br_wheel_joint" type="continuous">
+    <parent link="right_hind_calf" />
+    <child link="br_wheel" />
+    <origin xyz="-0.072 -0.01 -0.022" rpy="0 0 0" />
+    <axis xyz="0 -1 0" />
+    <limit effort="0.105" velocity="52.35987755982988" />
+    <dynamics damping="0.005" friction="0.005" />
+  </joint>
   <link name="claw_mainarm_Y">
     <inertial>
       <origin xyz="0.001748 -0.018489 0.029584" rpy="0 0 0" />
-      <mass value="0.018812" />
-      <inertia ixx="9.709997103e-06" ixy="0" ixz="1.100277852e-07" iyy="4.153002594e-05" iyz="1.000004553e-07" izz="4.672004696e-05" />
+      <mass value="0.06" />
+      <inertia ixx="3.096958464e-05" ixy="0" ixz="3.50928509e-07" iyy="0.0001324580883" iyz="3.189468062e-07" izz="0.0001490114192" />
     </inertial>
     <visual name="arm_thigh_visual">
       <origin xyz="0.09773 -0.01624 -0.3029" rpy="0 0 0" />
@@ -423,8 +469,8 @@
   <link name="claw_forearm_Y">
     <inertial>
       <origin xyz="-0.033952 -0.018355 0.014479" rpy="0 0 0" />
-      <mass value="0.017297" />
-      <inertia ixx="3.720013706e-06" ixy="4.00022449e-08" ixz="-3.380037046e-06" iyy="2.722003209e-05" iyz="-1.00014706e-08" izz="2.63799742e-05" />
+      <mass value="0.04" />
+      <inertia ixx="8.602679554e-06" ixy="9.250678129e-08" ixz="-7.816470014e-06" iyy="6.294740612e-05" iyz="-2.312879829e-08" izz="6.100473886e-05" />
     </inertial>
     <visual name="arm_calf_visual">
       <origin xyz="0.0085 -0.01827 0.01267" rpy="1.570800569 0 0" />
@@ -489,8 +535,8 @@
   <link name="left_front_shoulder_X">
     <inertial>
       <origin xyz="0.018438 -0.021283 0.007233" rpy="0 0 0" />
-      <mass value="0.0196" />
-      <inertia ixx="5.889996332e-06" ixy="-5.700006902e-07" ixz="-2.599985012e-07" iyy="3.789997555e-06" iyz="-1.159998744e-06" izz="6.889996113e-06" />
+      <mass value="0.021492" />
+      <inertia ixx="6.458561284e-06" ixy="-6.250232058e-07" ixz="-2.850963157e-07" iyy="4.155848339e-06" iyz="-1.271974133e-06" izz="7.555091656e-06" />
     </inertial>
     <visual name="fl_hip_visual">
       <origin xyz="0.01852 -0.01416 0" rpy="1.570800569 0 0" />
@@ -511,8 +557,8 @@
   <link name="left_front_thigh_Y">
     <inertial>
       <origin xyz="0.00173 0.018616 -0.029475" rpy="0 0 0" />
-      <mass value="0.062343" />
-      <inertia ixx="4.672004477e-05" ixy="-1.000003486e-07" ixz="1.100060521e-07" iyy="4.153002593e-05" iyz="0" izz="9.970999296e-06" />
+      <mass value="0.068362" />
+      <inertia ixx="5.123070273e-05" ixy="-1.096550347e-07" ixz="1.206267541e-07" iyy="4.553960561e-05" iyz="0" izz="1.093366463e-05" />
     </inertial>
     <visual name="fl_thigh_visual">
       <origin xyz="0.01154 0.01895 -0.02995" rpy="1.570800327 8.000045071e-12 -1.570800327" />
@@ -533,8 +579,8 @@
   <link name="left_front_calf">
     <inertial>
       <origin xyz="-0.034719 0.018555 -0.013632" rpy="0 0 0" />
-      <mass value="0.02225" />
-      <inertia ixx="1.398998961e-05" ixy="0" ixz="-1.089999092e-06" iyy="1.366e-05" iyz="0" izz="1.500000386e-06" />
+      <mass value="0.024398" />
+      <inertia ixx="1.534057378e-05" ixy="0" ixz="-1.19522687e-06" iyy="1.497872719e-05" iyz="0" izz="1.644809412e-06" />
     </inertial>
     <visual name="fl_calf_visual">
       <origin xyz="-0.07149 0.01858 -0.02256" rpy="1.570800569 0 0" />
@@ -551,8 +597,15 @@
         <mesh filename="../meshes/stl/cut_extrude_8_002.stl" />
       </geometry>
     </collision>
+  </link>
+  <link name="fl_wheel">
+    <inertial>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <mass value="0.06" />
+      <inertia ixx="0.00000758" ixy="0" ixz="0" iyy="0.00001452" iyz="0" izz="0.00000758" />
+    </inertial>
     <visual name="fl_wheel_visual">
-      <origin xyz="-0.072 0.01 -0.022" rpy="1.570796327 0 0" />
+      <origin xyz="0 0 0" rpy="1.570796327 0 0" />
       <geometry>
         <cylinder radius="0.022" length="0.008" />
       </geometry>
@@ -561,17 +614,25 @@
       </material>
     </visual>
     <collision name="fl_wheel_collision">
-      <origin xyz="-0.072 0.01 -0.022" rpy="1.570796327 0 0" />
+      <origin xyz="0 0 0" rpy="1.570796327 0 0" />
       <geometry>
         <cylinder radius="0.022" length="0.008" />
       </geometry>
     </collision>
   </link>
+  <joint name="fl_wheel_joint" type="continuous">
+    <parent link="left_front_calf" />
+    <child link="fl_wheel" />
+    <origin xyz="-0.072 0.01 -0.022" rpy="0 0 0" />
+    <axis xyz="0 -1 0" />
+    <limit effort="0.105" velocity="52.35987755982988" />
+    <dynamics damping="0.005" friction="0.005" />
+  </joint>
   <link name="left_hind_shoulder_X">
     <inertial>
       <origin xyz="0.018438 -0.021283 0.007233" rpy="0 0 0" />
-      <mass value="0.0196" />
-      <inertia ixx="5.889996332e-06" ixy="-5.700006902e-07" ixz="-2.599985012e-07" iyy="3.789997555e-06" iyz="-1.159998744e-06" izz="6.889996113e-06" />
+      <mass value="0.021492" />
+      <inertia ixx="6.458561284e-06" ixy="-6.250232058e-07" ixz="-2.850963157e-07" iyy="4.155848339e-06" iyz="-1.271974133e-06" izz="7.555091656e-06" />
     </inertial>
     <visual name="bl_hip_visual">
       <origin xyz="0.01852 -0.01416 0" rpy="1.570800569 0 0" />

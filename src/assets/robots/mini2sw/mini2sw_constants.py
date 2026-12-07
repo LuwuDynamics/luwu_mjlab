@@ -1,5 +1,6 @@
 """Unitree Mini2SW constants."""
 
+from functools import partial
 from pathlib import Path
 
 import mujoco
@@ -16,7 +17,9 @@ from mjlab.utils.spec_config import CollisionCfg
 MINI2SW_XML: Path = (
   SRC_PATH / "assets" / "robots" / "mini2sw" / "xmls" / "mini2sw.xml"
 )
+MINI2SW_WITH_LIDAR_XML = MINI2SW_XML.with_name("mini2sw_with_lidar.xml")
 assert MINI2SW_XML.exists()
+assert MINI2SW_WITH_LIDAR_XML.exists()
 
 
 def get_assets(meshdir: str) -> dict[str, bytes]:
@@ -30,8 +33,9 @@ def get_assets(meshdir: str) -> dict[str, bytes]:
   return assets
 
 
-def get_spec() -> mujoco.MjSpec:
-  spec = mujoco.MjSpec.from_file(str(MINI2SW_XML))
+def get_spec(*, with_lidar: bool = False) -> mujoco.MjSpec:
+  xml_path = MINI2SW_WITH_LIDAR_XML if with_lidar else MINI2SW_XML
+  spec = mujoco.MjSpec.from_file(str(xml_path))
   spec.assets = get_assets(spec.meshdir)
   return spec
 
@@ -40,9 +44,15 @@ def get_spec() -> mujoco.MjSpec:
 # Actuator config.
 ##
 
-MINI2SW_XML_ACTUATOR = XmlActuatorCfg(
-  target_names_expr=(".*",),
+MINI2SW_POSITION_JOINTS = (
+  r"^(fl|fr|bl|br)_(hip|thigh|calf)_joint$",
+  r"^arm_(yaw|thigh|calf)_joint$",
 )
+MINI2SW_WHEEL_JOINTS = (r"^(fl|fr|bl|br)_wheel_joint$",)
+MINI2SW_WHEEL_TORQUE_LIMIT = 0.105
+
+MINI2SW_XML_ACTUATOR = XmlActuatorCfg(target_names_expr=MINI2SW_POSITION_JOINTS)
+MINI2SW_WHEEL_ACTUATOR = XmlActuatorCfg(target_names_expr=MINI2SW_WHEEL_JOINTS)
 
 ##
 # Keyframes.
@@ -57,6 +67,7 @@ INIT_STATE = EntityCfg.InitialStateCfg(
     "arm_yaw_joint": 0.0,
     "arm_thigh_joint": -1.57,
     "arm_calf_joint": 1.35,
+    MINI2SW_WHEEL_JOINTS[0]: 0.0,
   },
   joint_vel={".*": 0.0},
 )
@@ -96,37 +107,37 @@ MINI2SW_TURN_COLLISION = CollisionCfg(
 ##
 
 MINI2SW_ARTICULATION = EntityArticulationInfoCfg(
-  actuators=(MINI2SW_XML_ACTUATOR,),
+  actuators=(MINI2SW_XML_ACTUATOR, MINI2SW_WHEEL_ACTUATOR),
   soft_joint_pos_limit_factor=0.9,
 )
 
 
-def get_MINI2SW_robot_cfg() -> EntityCfg:
+def get_MINI2SW_robot_cfg(*, with_lidar: bool = False) -> EntityCfg:
   return EntityCfg(
     init_state=INIT_STATE,
     collisions=(),
-    spec_fn=get_spec,
+    spec_fn=partial(get_spec, with_lidar=with_lidar),
     articulation=MINI2SW_ARTICULATION,
   )
 
 
-def get_mini2sw_robot_cfg() -> EntityCfg:
-  return get_MINI2SW_robot_cfg()
+def get_mini2sw_robot_cfg(*, with_lidar: bool = False) -> EntityCfg:
+  return get_MINI2SW_robot_cfg(with_lidar=with_lidar)
 
 
-def get_mini2sw_walk_robot_cfg() -> EntityCfg:
+def get_mini2sw_walk_robot_cfg(*, with_lidar: bool = False) -> EntityCfg:
   return EntityCfg(
     init_state=INIT_STATE,
     collisions=(MINI2SW_WALK_COLLISION,),
-    spec_fn=get_spec,
+    spec_fn=partial(get_spec, with_lidar=with_lidar),
     articulation=MINI2SW_ARTICULATION,
   )
 
 
-def get_mini2sw_turn_robot_cfg() -> EntityCfg:
+def get_mini2sw_turn_robot_cfg(*, with_lidar: bool = False) -> EntityCfg:
   return EntityCfg(
     init_state=INIT_STATE,
     collisions=(MINI2SW_TURN_COLLISION,),
-    spec_fn=get_spec,
+    spec_fn=partial(get_spec, with_lidar=with_lidar),
     articulation=MINI2SW_ARTICULATION,
   )
